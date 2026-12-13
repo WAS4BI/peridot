@@ -1,0 +1,136 @@
+// page.js as published in 0.2.1 (before the run-once guard), for reinject.mjs.
+// Main world: scales the page's own audio by Peridot's factor.
+// Media elements play at (page volume x factor) while the page keeps reading its own value.
+// Web Audio goes through a gain node inserted in front of each context's destination.
+(() => {
+  const EV = "dial-3f8a1c-vol";
+
+  // Hearing is roughly logarithmic: slider percent used directly as gain would put nearly all the
+  // audible change below 20%. Raising it to this power spreads it out (50% = -15 dB, 20% = -35 dB).
+  const CURVE = 2.5;
+
+  let factor = 1;
+
+  // ---- media elements ----
+  const proto = HTMLMediaElement.prototype;
+  const desc = Object.getOwnPropertyDescriptor(proto, "volume");
+  const pageVol = new WeakMap();
+  const seen = new WeakSet();
+  const known = new Set(); // WeakRefs to every element we've touched
+
+  function track(el) {
+    if (seen.has(el)) return;
+    seen.add(el);
+    known.add(new WeakRef(el));
+    if (!pageVol.has(el)) pageVol.set(el, desc.get.call(el));
+  }
+  function apply(el) {
+    track(el);
+    const want = pageVol.get(el) * factor;
+    if (desc.get.call(el) !== want) desc.set.call(el, want);
+  }
+
+  const acc = {
+    get volume() {
+      return pageVol.has(this) ? pageVol.get(this) : desc.get.call(this);
+    },
+    set volume(v) {
+      const n = Number(v);
+      // Let the native setter throw the right error for bad values.
+      if (!(n >= 0 && n <= 1) || !(this instanceof HTMLMediaElement)) return desc.set.call(this, v);
+      track(this);
+      pageVol.set(this, n);
+      desc.set.call(this, n * factor);
+    },
+  };
+  const a = Object.getOwnPropertyDescriptor(acc, "volume");
+  Object.defineProperty(proto, "volume", {
+    get: a.get,
+    set: a.set,
+    enumerable: desc.enumerable,
+    configurable: true,
+  });
+
+  // Catch elements when they start, including detached new Audio().
+  const play = proto.play;
+  proto.play = {
+    play() {
+      if (this instanceof HTMLMediaElement) apply(this);
+      return play.apply(this, arguments);
+    },
+  }.play;
+  window.addEventListener("play", (e) => e.target instanceof HTMLMediaElement && apply(e.target), true);
+
+  // ---- Web Audio ----
+  const gains = new WeakMap(); // destination node -> our gain node
+  const gainRefs = new Set();
+  let connect = null;
+  if (window.AudioNode && window.AudioDestinationNode && window.GainNode) {
+    connect = AudioNode.prototype.connect;
+    const disconnect = AudioNode.prototype.disconnect;
+    const Offline = window.OfflineAudioContext;
+    const Gain = window.GainNode;
+    const Dest = window.AudioDestinationNode;
+
+    const gainFor = (dest) => {
+      if (Offline && dest.context instanceof Offline) return null;
+      let g = gains.get(dest);
+      if (!g) {
+        g = new Gain(dest.context, { gain: factor });
+        connect.call(g, dest);
+        gains.set(dest, g);
+        gainRefs.add(new WeakRef(g));
+      }
+      return g;
+    };
+
+    AudioNode.prototype.connect = {
+      connect(target) {
+        if (target instanceof Dest) {
+          const g = gainFor(target);
+          if (g) {
+            const args = Array.from(arguments);
+            args[0] = g;
+            connect.apply(this, args);
+            return target;
+          }
+        }
+        return connect.apply(this, arguments);
+      },
+    }.connect;
+    AudioNode.prototype.disconnect = {
+      disconnect(target) {
+        if (target instanceof Dest && gains.has(target)) {
+          const args = Array.from(arguments);
+          args[0] = gains.get(target);
+          return disconnect.apply(this, args);
+        }
+        return disconnect.apply(this, arguments);
+      },
+    }.disconnect;
+  }
+
+  // ---- factor updates from bridge.js ----
+  function setFactor(f) {
+    if (!(f >= 0 && f <= 1) || f === factor) return;
+    factor = f;
+    for (const ref of known) {
+      const el = ref.deref();
+      if (el) apply(el);
+      else known.delete(ref);
+    }
+    for (const el of document.querySelectorAll("audio,video")) apply(el);
+    for (const ref of gainRefs) {
+      const g = ref.deref();
+      if (!g) {
+        gainRefs.delete(ref);
+        continue;
+      }
+      const t = g.context.currentTime;
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(g.gain.value, t);
+      g.gain.setTargetAtTime(f, t, 0.015);
+    }
+  }
+  window.addEventListener(EV, (e) => setFactor((Number(e.detail) / 100) ** CURVE));
+})();

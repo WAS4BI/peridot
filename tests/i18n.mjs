@@ -59,7 +59,7 @@ for (const code of want) {
     return { page: p, id: await tabIdOf(url) };
   };
 
-  // Current tab: a chrome:// page (disabled bar with its reason). Others: two playing tabs, one muted.
+  // Current tab: a chrome:// page (only Mute, with its reason). Others: two playing tabs, one muted.
   const o1 = await mk("Weekly sync with the whole product and design team", "#f0b429", "&a=1");
   const o2 = await mk("Just Chatting", "#a371f7", "&a=2");
   await sw.evaluate(async (ids) => {
@@ -113,6 +113,12 @@ for (const code of want) {
       empties: empties.map((e) => e.outerHTML.slice(0, 80)),
       heading: document.querySelector("h2").textContent,
       reason: document.querySelector("#curReason").textContent,
+      blocked: {
+        bar: Boolean(document.querySelector("#curBar").offsetParent),
+        reset: Boolean(document.querySelector("#curReset").offsetParent),
+        label: document.querySelector("#curMute .lbl").offsetParent ? document.querySelector("#curMute .lbl").textContent : null,
+      },
+      others: Boolean(document.querySelector("#others").offsetParent),
       muted: document.querySelector(".row .mute.on")?.closest(".row").querySelector(".val").textContent,
     };
   });
@@ -124,6 +130,8 @@ for (const code of want) {
   check(r.heading === msgs.currentTab.message, `heading "${r.heading}"`);
   check(r.reason === msgs.reasonChrome.message, `chrome:// reason "${r.reason}"`);
   check(r.muted === msgs.muted.message, `muted label "${r.muted}"`);
+  check(!r.blocked.bar && !r.blocked.reset && r.blocked.label === msgs.mute.message, `chrome:// page shows only Mute, labelled "${r.blocked.label}"`);
+  check(r.others, "other tabs section shown while other tabs play");
   const all = r.text + " " + r.attrs.join(" ");
   check(!/__MSG_/.test(all), "no __MSG_ placeholder shown");
   check(!/\$\d/.test(all), "no unfilled $1");

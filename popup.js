@@ -64,7 +64,7 @@
       return t("reasonFile");
     }
     if (!/^(https?|file):$/.test(u.protocol) && u.href !== "about:blank") {
-      return t("reasonChrome");
+      return u.protocol === "chrome:" ? t("reasonChrome") : t("reasonPage");
     }
     const r = reachable.get(tab.id);
     if (r && r.url === tab.url && !r.ok) {
@@ -74,14 +74,24 @@
     return null;
   }
 
-  // Ask the page's script if it's there (tabs opened before install, PDF viewer, etc.).
+  // Ask the page's script if it's there. If not (a tab that background.js couldn't reach after
+  // install or update, or open while Peridot was turned off), add it once and ask again.
+  const injected = new Set();
+  const answers = (id) =>
+    chrome.tabs.sendMessage(id, { type: "dial-ping" }, { frameId: 0 }).then(Boolean, () => false);
   async function ping(tab) {
     const r = reachable.get(tab.id);
     if (r && r.url === tab.url) return;
-    let ok = false;
-    try {
-      ok = Boolean(await chrome.tabs.sendMessage(tab.id, { type: "dial-ping" }, { frameId: 0 }));
-    } catch (_) {}
+    let ok = await answers(tab.id);
+    if (!ok && !injected.has(tab.id) && /^(https?|file):/.test(tab.url || "")) {
+      injected.add(tab.id);
+      try {
+        const target = { tabId: tab.id, allFrames: true };
+        await chrome.scripting.executeScript({ target, files: ["page.js"], world: "MAIN", injectImmediately: true });
+        await chrome.scripting.executeScript({ target, files: ["bridge.js"], injectImmediately: true });
+        ok = await answers(tab.id);
+      } catch (_) {}
+    }
     reachable.set(tab.id, { url: tab.url, ok });
   }
 
@@ -116,6 +126,8 @@
   function controls(id, { bar, mute, reset, reason, name, fav, muteClass }) {
     const input = bar.querySelector("input");
     const vals = bar.querySelectorAll(".val");
+    const ctl = bar.parentElement;
+    const lbl = mute.querySelector(".lbl");
     let dragging = false;
 
     function paint() {
@@ -124,18 +136,19 @@
       const vol = volOf(id);
       const muted = Boolean(tab.mutedInfo && tab.mutedInfo.muted);
       const why = blockedReason(tab);
-      const grey = muted || Boolean(why);
-      bar.style.setProperty("--p", (muted ? 0 : why ? 100 : vol) + "%");
-      bar.style.setProperty("--fill", grey ? "#3a3d44" : "#b7d832");
-      bar.style.setProperty("--ink", grey ? "#e8e8ea" : "#161e06");
-      bar.classList.toggle("off", Boolean(why));
+      // Volume can't be changed there: the bar and reset are hidden and Mute gets a text label.
+      ctl.classList.toggle("blocked", Boolean(why));
       input.disabled = Boolean(why);
+      bar.style.setProperty("--p", (muted ? 0 : vol) + "%");
+      bar.style.setProperty("--fill", muted ? "#3a3d44" : "#b7d832");
+      bar.style.setProperty("--ink", muted ? "#e8e8ea" : "#161e06");
       if (!dragging) input.value = String(vol);
-      const label = muted ? t("muted") : t("percent", why ? 100 : vol);
+      const label = muted ? t("muted") : t("percent", vol);
       for (const v of vals) v.textContent = label;
       mute.className = muteClass + (muted ? " on" : "");
       mute.setAttribute("aria-pressed", String(muted));
       mute.title = muted ? t("unmute") : t("mute");
+      lbl.textContent = mute.title;
       reason.hidden = !why;
       reason.textContent = why || "";
       name.textContent = nameOf(tab);
@@ -221,7 +234,7 @@
       if (listEl.children[i] !== row.el) listEl.insertBefore(row.el, listEl.children[i] || null);
       row.paint();
     });
-    $("empty").hidden = others.length > 0;
+    $("others").hidden = others.length === 0;
   }
 
   let timer = 0;
@@ -237,6 +250,17 @@
     if ("audible" in change || "mutedInfo" in change || "title" in change || "favIconUrl" in change || "url" in change) soon();
   });
   chrome.tabs.onRemoved.addListener(soon);
+  // A tab reached after an update reports the volume it kept (see bridge.js). Only new keys:
+  // echoes of this popup's own writes could arrive out of order while dragging.
+  chrome.storage.session.onChanged.addListener((changes) => {
+    let added = false;
+    for (const [k, c] of Object.entries(changes)) {
+      if (k in vols || c.newValue === undefined) continue;
+      vols[k] = c.newValue;
+      added = true;
+    }
+    if (added) soon();
+  });
   chrome.tabs.onReplaced.addListener(soon);
 
   // No animation for the first paint.

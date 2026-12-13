@@ -2,13 +2,27 @@
 // Media elements play at (page volume x factor) while the page keeps reading its own value.
 // Web Audio goes through a gain node inserted in front of each context's destination.
 (() => {
+  // Keep these names stable: after an update the page.js already in open tabs keeps running,
+  // and the new bridge.js talks to it through them.
   const EV = "dial-3f8a1c-vol";
+  const ASK = "dial-3f8a1c-ask"; // bridge.js asks for the current slider percent
+  const SAY = "dial-3f8a1c-say"; // page.js answers on this one
+
+  // Injected again into a tab that already has it (extension installed, reloaded or updated while
+  // the tab was open): the first copy stays in charge, patching twice would apply the factor twice.
+  const ONCE = Symbol.for("dial-3f8a1c-page");
+  if (window[ONCE]) return;
+  // Copies from before this guard existed: their volume getter is recognisable.
+  const before = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "volume");
+  if (before && before.get && String(before.get).includes("pageVol.has(this)")) return;
+  Object.defineProperty(window, ONCE, { value: true });
 
   // Hearing is roughly logarithmic: slider percent used directly as gain would put nearly all the
   // audible change below 20%. Raising it to this power spreads it out (50% = -15 dB, 20% = -35 dB).
   const CURVE = 2.5;
 
   let factor = 1;
+  let percent = 100;
 
   // ---- media elements ----
   const proto = HTMLMediaElement.prototype;
@@ -131,5 +145,11 @@
       g.gain.setTargetAtTime(f, t, 0.015);
     }
   }
-  window.addEventListener(EV, (e) => setFactor((Number(e.detail) / 100) ** CURVE));
+  window.addEventListener(EV, (e) => {
+    const p = Number(e.detail);
+    if (!(p >= 0 && p <= 100)) return;
+    percent = p;
+    setFactor((p / 100) ** CURVE);
+  });
+  window.addEventListener(ASK, () => window.dispatchEvent(new CustomEvent(SAY, { detail: percent })));
 })();

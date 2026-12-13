@@ -50,27 +50,37 @@ export async function startServer() {
 // so nothing reaches the speakers while tabs still count as audible and tab capture still works
 // (--mute-audio would silence both).
 // lang: Chrome UI language (also what chrome.i18n uses), e.g. "ja" or "pt-BR".
-export async function launch({ viewport = { width: 900, height: 600 }, args = [], lang = "en-US" } = {}) {
+// extension: false starts without Peridot; loadExtension() then installs it while tabs are open.
+export async function launch({ viewport = { width: 900, height: 600 }, args = [], lang = "en-US", extension = true } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "peridot-test-"));
   const ctx = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
     headless: !process.env.HEADED,
     viewport,
     locale: lang,
-    ignoreDefaultArgs: ["--mute-audio"],
+    ignoreDefaultArgs: ["--mute-audio", ...(extension ? [] : ["--disable-extensions"])],
     args: [
       "--disable-audio-output",
       `--lang=${lang}`,
-      `--disable-extensions-except=${root}`,
-      `--load-extension=${root}`,
+      ...(extension ? [`--disable-extensions-except=${root}`, `--load-extension=${root}`] : ["--enable-unsafe-extension-debugging"]),
       "--autoplay-policy=no-user-gesture-required",
       "--auto-accept-this-tab-capture",
       ...args,
     ],
   });
-  let [sw] = ctx.serviceWorkers();
-  if (!sw) sw = await ctx.waitForEvent("serviceworker");
-  const extId = new URL(sw.url()).host;
+  let sw = null;
+  let extId = null;
+  if (extension) {
+    [sw] = ctx.serviceWorkers();
+    if (!sw) sw = await ctx.waitForEvent("serviceworker");
+    extId = new URL(sw.url()).host;
+  }
+  // Installs Peridot the way "Load unpacked" does (fires onInstalled). Returns its id.
+  async function loadExtension() {
+    const cdp = await ctx.browser().newBrowserCDPSession();
+    const { id } = await cdp.send("Extensions.loadUnpacked", { path: root });
+    return id;
+  }
 
   // Windows only: stop at once if this browser ever opens a real audio output session.
   async function assertSilent(when) {
@@ -85,5 +95,5 @@ export async function launch({ viewport = { width: 900, height: 600 }, args = []
       process.exit(2);
     }
   }
-  return { ctx, sw, extId, profile, assertSilent };
+  return { ctx, sw, extId, profile, assertSilent, loadExtension };
 }

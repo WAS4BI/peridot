@@ -41,9 +41,6 @@
   "otherTabs": {
     "message": "Otras pestañas con sonido"
   },
-  "noOtherTabs": {
-    "message": "Ninguna otra pestaña está reproduciendo sonido."
-  },
   "jumpHint": {
     "message": "Haz clic en el nombre de una pestaña para ir a ella."
   },
@@ -54,21 +51,21 @@
     "message": "Sin título"
   },
   "reasonPage": {
-    "message": "No se puede controlar esta página. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen en esta página. Silenciar sí funciona."
   },
   "reasonStore": {
-    "message": "No se puede controlar la Chrome Web Store. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen en la Chrome Web Store. Silenciar sí funciona."
   },
   "reasonFile": {
-    "message": "Activa «Permitir el acceso a las URL de archivo» en los detalles de Peridot para controlar archivos. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen de archivos hasta que actives «Permitir el acceso a las URL de archivo» en los detalles de Peridot. Silenciar sí funciona."
   },
   "reasonChrome": {
-    "message": "No se pueden controlar las páginas de Chrome. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen en las páginas de Chrome. Silenciar sí funciona."
   },
   "reasonPdf": {
-    "message": "No se puede controlar el visor de PDF. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen en el visor de PDF. Silenciar sí funciona."
   },
   "reasonReload": {
-    "message": "Vuelve a cargar esta pestaña para controlar su volumen. Silenciar sí funciona."
+    "message": "No se puede cambiar el volumen de esta pestaña hasta que la vuelvas a cargar. Silenciar sí funciona."
   }
 }

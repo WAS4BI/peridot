@@ -204,26 +204,72 @@ console.log("[screenshots]");
   const quiet = await mk("Notes", "#3fb950", "&q=1");
   await quiet.page.evaluate(() => document.querySelector("audio").pause());
   const popupEmpty = await openPopup(quiet.id, 300);
-  const empty = await popupEmpty.locator("#empty").isVisible();
-  check(empty, "empty state is shown when no other tab plays sound");
+  const othersShown = () => popupEmpty.evaluate(() => {
+    const vis = (sel) => Boolean(document.querySelector(sel)?.offsetParent);
+    return { section: vis("#others"), heading: vis("h2.others"), hint: vis(".hint"), height: document.body.offsetHeight };
+  });
+  const e1 = await othersShown();
+  check(!e1.section && !e1.heading && !e1.hint, `no other tab playing: no "other tabs" heading, list or hint (${JSON.stringify(e1)})`);
   await popupEmpty.locator("body").screenshot({ path: path.join(shots, "popup-empty.png") });
+  // Live: the section appears when another tab starts playing and goes away when it stops.
+  const late = await mk("Evening Jazz", "#3fb950", "&q=2");
+  await popupEmpty.waitForFunction(() => !document.querySelector("#others").hidden, null, { timeout: 5000 }).catch(() => {});
+  const e2 = await othersShown();
+  check(e2.section && e2.heading && e2.hint && e2.height > e1.height + 40, `another tab starts playing: section appears (${JSON.stringify(e2)})`);
+  await late.page.close();
+  await popupEmpty.waitForFunction(() => document.querySelector("#others").hidden, null, { timeout: 5000 }).catch(() => {});
+  const e3 = await othersShown();
+  check(!e3.section && e3.height === e1.height, `it closes: section hidden again, same height as before (${JSON.stringify(e3)})`);
   await popupEmpty.close();
 
   const chromePage = await ctx.newPage();
   await chromePage.goto("chrome://version");
   const cid = await tabIdOf("chrome://version/");
   const popupOff = await openPopup(cid, 300);
-  const disabled = await popupOff.locator("#curBar input").isDisabled();
-  const reason = await popupOff.locator("#curReason").textContent();
-  check(disabled, `chrome:// page: bar disabled, reason "${reason}"`);
+  const blockedView = (p, scope) => p.evaluate((scope) => {
+    const root = document.querySelector(scope);
+    const vis = (el) => Boolean(el && el.offsetParent);
+    return {
+      bar: vis(root.querySelector(".bar")),
+      reset: vis(root.querySelector("#curReset, .reset")),
+      mute: vis(root.querySelector("#curMute, .mute")),
+      label: root.querySelector(".lbl").textContent,
+      labelShown: vis(root.querySelector(".lbl")),
+      reason: root.querySelector(".reason")?.textContent ?? document.querySelector("#curReason").textContent,
+    };
+  }, scope);
+  const b1 = await blockedView(popupOff, "body");
+  check(!b1.bar && !b1.reset && b1.mute && b1.labelShown && b1.label === "Mute" && /^Volume can't be changed/.test(b1.reason),
+    `chrome:// page: only Mute, labelled (${JSON.stringify(b1)})`);
+  check(await popupOff.locator("#curBar input").isDisabled(), "chrome:// page: hidden bar is also disabled");
   await popupOff.locator("body").screenshot({ path: path.join(shots, "popup-disabled.png") });
   await popupOff.click("#curMute");
   await popupOff.waitForTimeout(300);
   const cm = (await tabInfo(cid)).mutedInfo.muted;
   check(cm === true, `chrome:// page: mute still works (${cm})`);
+  const b2 = await blockedView(popupOff, "body");
+  check(b2.label === "Unmute", `chrome:// page: label turns to "${b2.label}"`);
   await popupOff.click("#curMute");
   await popupOff.close();
   await chromePage.close();
+
+  // A blocked tab in the list: a data: page playing sound (extensions can't script data: pages).
+  // (A local file would not do: Chromium gives unpacked extensions file access here.)
+  const dataUrl = "data:text/html," + encodeURIComponent("<title>Local recording</title><script>const c = new AudioContext(), o = c.createOscillator(); o.connect(c.destination); o.start();</script>");
+  const filePage = await ctx.newPage();
+  await filePage.goto(dataUrl);
+  const fid = await tabIdOf(dataUrl);
+  await sw.evaluate(async (id) => {
+    for (let i = 0; i < 50 && !(await chrome.tabs.get(id)).audible; i++) await new Promise((r) => setTimeout(r, 100));
+  }, fid);
+  const popupRow = await openPopup(quiet.id, 400);
+  await popupRow.waitForSelector(".row");
+  const b3 = await blockedView(popupRow, ".row");
+  check(!b3.bar && !b3.reset && b3.mute && b3.labelShown && b3.label === "Mute" && b3.reason === "Volume can't be changed on this page. Mute still works.",
+    `data: tab in the list: only Mute, labelled (${JSON.stringify(b3)})`);
+  await popupRow.locator("body").screenshot({ path: path.join(shots, "popup-list-blocked.png") });
+  await popupRow.close();
+  await filePage.close();
   await quiet.page.close();
 }
 

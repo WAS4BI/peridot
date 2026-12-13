@@ -41,9 +41,6 @@
   "otherTabs": {
     "message": "Autres onglets qui émettent du son"
   },
-  "noOtherTabs": {
-    "message": "Aucun autre onglet n’émet de son."
-  },
   "jumpHint": {
     "message": "Cliquez sur le nom d’un onglet pour y accéder."
   },
@@ -54,21 +51,21 @@
     "message": "Sans titre"
   },
   "reasonPage": {
-    "message": "Impossible de contrôler cette page. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume sur cette page. Vous pouvez couper le son."
   },
   "reasonStore": {
-    "message": "Impossible de contrôler le Chrome Web Store. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume sur le Chrome Web Store. Vous pouvez couper le son."
   },
   "reasonFile": {
-    "message": "Activez « Autoriser l’accès aux URL de fichier » dans les détails de Peridot pour contrôler les fichiers. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume des fichiers tant que « Autoriser l’accès aux URL de fichier » n’est pas activé dans les détails de Peridot. Vous pouvez couper le son."
   },
   "reasonChrome": {
-    "message": "Impossible de contrôler les pages Chrome. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume des pages Chrome. Vous pouvez couper le son."
   },
   "reasonPdf": {
-    "message": "Impossible de contrôler le lecteur PDF. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume dans le lecteur PDF. Vous pouvez couper le son."
   },
   "reasonReload": {
-    "message": "Actualisez cet onglet pour régler son volume. Vous pouvez couper le son."
+    "message": "Impossible de modifier le volume de cet onglet tant qu’il n’est pas actualisé. Vous pouvez couper le son."
   }
 }

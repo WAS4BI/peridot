@@ -28,19 +28,20 @@
     </label>
     <button type="button" id="curMute" class="btn sq" aria-label="Mute this tab" data-i18n-aria-label="muteThisTab" aria-pressed="false" title="Mute">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg>
+      <span class="lbl"></span>
     </button>
     <button type="button" id="curReset" class="btn sq" aria-label="Reset to 100%" title="Reset to 100%" data-i18n-aria-label="resetTo100" data-i18n-title="resetTo100">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
     </button>
   </div>
   <p id="curReason" class="reason" hidden></p>
-  <div class="sep"></div>
-
-  <h2 class="others" data-i18n="otherTabs">Other tabs playing sound</h2>
-  <div id="list"></div>
-  <p id="empty" class="empty" data-i18n="noOtherTabs" hidden>No other tabs are playing sound.</p>
-
-  <p class="hint" data-i18n="jumpHint">Click a tab's name to jump to it.</p>
+  <!-- Only shown while another tab plays sound. -->
+  <div id="others" hidden>
+    <div class="sep"></div>
+    <h2 class="others" data-i18n="otherTabs">Other tabs playing sound</h2>
+    <div id="list"></div>
+    <p class="hint" data-i18n="jumpHint">Click a tab's name to jump to it.</p>
+  </div>
 
   <template id="rowTpl">
     <div class="row">
@@ -56,6 +57,7 @@
         </label>
         <button type="button" class="ib mute" aria-label="Mute this tab" data-i18n-aria-label="muteThisTab" aria-pressed="false" title="Mute">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg>
+          <span class="lbl"></span>
         </button>
         <button type="button" class="ib reset" aria-label="Reset to 100%" title="Reset to 100%" data-i18n-aria-label="resetTo100" data-i18n-title="resetTo100">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>

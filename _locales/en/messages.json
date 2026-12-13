@@ -55,10 +55,6 @@
     "message": "Other tabs playing sound",
     "description": "Heading above the list of other tabs."
   },
-  "noOtherTabs": {
-    "message": "No other tabs are playing sound.",
-    "description": "Shown when no other tab plays sound."
-  },
   "jumpHint": {
     "message": "Click a tab's name to jump to it.",
     "description": "Small hint at the bottom of the popup."
@@ -72,27 +68,27 @@
     "description": "Name for a tab with no title and no address."
   },
   "reasonPage": {
-    "message": "This page can't be controlled. Mute works.",
-    "description": "Under a disabled bar: a page that can't be controlled."
+    "message": "Volume can't be changed on this page. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: a page extensions can't reach."
   },
   "reasonStore": {
-    "message": "The Web Store can't be controlled. Mute works.",
-    "description": "Under a disabled bar: the Chrome Web Store."
+    "message": "Volume can't be changed on the Web Store. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: the Chrome Web Store."
   },
   "reasonFile": {
-    "message": "Allow access to file URLs in Peridot's details to control files. Mute works.",
-    "description": "Under a disabled bar: a file:// page without file access. Use Chrome's own label for the setting and the Details button."
+    "message": "Volume can't be changed on files until you allow access to file URLs in Peridot's details. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: a file:// page without file access. Use Chrome's own label for the setting and the Details button."
   },
   "reasonChrome": {
-    "message": "Chrome pages can't be controlled. Mute works.",
-    "description": "Under a disabled bar: chrome:// pages."
+    "message": "Volume can't be changed on Chrome pages. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: chrome:// pages."
   },
   "reasonPdf": {
-    "message": "The PDF viewer can't be controlled. Mute works.",
-    "description": "Under a disabled bar: Chrome's PDF viewer."
+    "message": "Volume can't be changed in the PDF viewer. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: Chrome's PDF viewer."
   },
   "reasonReload": {
-    "message": "Reload this tab to control its volume. Mute works.",
-    "description": "Under a disabled bar: a tab opened before Peridot was installed."
+    "message": "Volume can't be changed on this tab until it's reloaded. Mute still works.",
+    "description": "Next to the mute button of a tab whose volume can't be changed: Peridot couldn't reach the page without a reload."
   }
 }

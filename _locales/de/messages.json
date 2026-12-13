@@ -41,9 +41,6 @@
   "otherTabs": {
     "message": "Andere Tabs mit Ton"
   },
-  "noOtherTabs": {
-    "message": "Kein anderer Tab gibt gerade Ton wieder."
-  },
   "jumpHint": {
     "message": "Klicken Sie auf den Namen eines Tabs, um zu ihm zu wechseln."
   },
@@ -54,21 +51,21 @@
     "message": "Ohne Titel"
   },
   "reasonPage": {
-    "message": "Diese Seite lässt sich nicht steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke lässt sich auf dieser Seite nicht ändern. Stummschalten funktioniert."
   },
   "reasonStore": {
-    "message": "Der Chrome Web Store lässt sich nicht steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke lässt sich im Chrome Web Store nicht ändern. Stummschalten funktioniert."
   },
   "reasonFile": {
-    "message": "Aktivieren Sie in den Details von Peridot „Zugriff auf Datei-URLs zulassen“, um Dateien zu steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke von Dateien lässt sich erst ändern, wenn Sie in den Details von Peridot „Zugriff auf Datei-URLs zulassen“ aktivieren. Stummschalten funktioniert."
   },
   "reasonChrome": {
-    "message": "Chrome-Seiten lassen sich nicht steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke lässt sich auf Chrome-Seiten nicht ändern. Stummschalten funktioniert."
   },
   "reasonPdf": {
-    "message": "Der PDF-Viewer lässt sich nicht steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke lässt sich im PDF-Viewer nicht ändern. Stummschalten funktioniert."
   },
   "reasonReload": {
-    "message": "Laden Sie diesen Tab neu, um seine Lautstärke zu steuern. Stummschalten funktioniert."
+    "message": "Die Lautstärke dieses Tabs lässt sich erst nach dem Neuladen ändern. Stummschalten funktioniert."
   }
 }

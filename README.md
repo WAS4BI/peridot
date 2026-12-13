@@ -17,21 +17,23 @@ Plain JavaScript, Manifest V3, no build step.
 2. Click **Load unpacked** and pick this folder (the one with `manifest.json`).
 3. Pin Peridot from the puzzle-piece menu so the gem icon stays in the toolbar.
 
-Pages that were already open before installing need a reload once.
+Pages that were already open keep working: Peridot adds its script to them when it is installed,
+reloaded or updated (and the popup does it for any tab it finds without one).
 
 ## Using it
 
 The popup shows:
 
 - **Current tab**: a volume bar from 0 to 100%, a **Mute** button and a **Reset to 100%** button.
-- **Other tabs playing sound**, in every window, each with its own bar, mute and reset.
+- **Other tabs playing sound**, in every window, each with its own bar, mute and reset (only
+  shown while another tab plays sound).
   Click a tab's name to jump to it. The list updates while the popup is open.
 
 A tab keeps its volume when you reload it or go to another page in it. Volumes are forgotten
 when the tab closes or Chrome restarts.
 
 Chrome's own pages (`chrome://`), the Web Store and the PDF viewer can't be turned down by
-extensions; Peridot shows why and Mute still works there. Local files need "Allow access to file
+extensions; Peridot shows only Mute there, with the reason. Local files need "Allow access to file
 URLs" in Peridot's details page.
 
 ## How it works
@@ -51,6 +53,9 @@ URLs" in Peridot's details page.
 - `favicon`: show each tab's site icon, read from Chrome's own cache so the popup doesn't contact
   any site.
 - Content script on all sites: needed to change the volume of any page you visit.
+- `scripting` and access to all sites: add that same script to tabs that were already open when
+  Peridot was installed or updated, so they don't need a reload. Chrome shows no extra warning
+  for these: the content script already asks for all sites.
 
 Peridot doesn't collect, send or store any browsing data outside your own browser. See
 [PRIVACY.md](PRIVACY.md).
@@ -73,6 +78,7 @@ cd tests
 npm install
 npx playwright install chromium
 node shots.mjs            # the checks, plus popup screenshots in test-shots/ (ignored by git)
+node reinject.mjs         # tabs open before install, reload or turning Peridot on work without a reload
 node i18n.mjs             # every locale: keys, Web Store lengths, popup per language (test-shots/i18n-<code>.png)
 node pack.mjs             # dist/peridot-<version>.zip for the Web Store
 ```
@@ -80,6 +86,9 @@ node pack.mjs             # dist/peridot-<version>.zip for the Web Store
 `HEADED=1 node shots.mjs` shows the browser.
 
 ## Known gaps
+
+- In a tab that was already open when Peridot was installed, a detached `new Audio()` or a Web
+  Audio graph that was already playing is only caught when it starts again.
 
 - Sound that starts before the page learns its volume (the first few milliseconds after a
   reload) plays at the page's own level.

@@ -41,9 +41,6 @@
   "otherTabs": {
     "message": "其他正在播放声音的标签页"
   },
-  "noOtherTabs": {
-    "message": "没有其他标签页在播放声音。"
-  },
   "jumpHint": {
     "message": "点击标签页名称即可切换到该标签页。"
   },
@@ -54,21 +51,21 @@
     "message": "无标题"
   },
   "reasonPage": {
-    "message": "无法调节此页面的音量，但可以静音。"
+    "message": "无法更改此页面的音量，但可以静音。"
   },
   "reasonStore": {
-    "message": "无法调节 Chrome 网上应用店的音量，但可以静音。"
+    "message": "无法更改 Chrome 网上应用店的音量，但可以静音。"
   },
   "reasonFile": {
-    "message": "如需调节文件的音量，请在 Peridot 的详情中开启“允许访问文件网址”。静音仍可使用。"
+    "message": "无法更改文件的音量，需先在 Peridot 的详情中开启“允许访问文件网址”。静音仍可使用。"
   },
   "reasonChrome": {
-    "message": "无法调节 Chrome 页面的音量，但可以静音。"
+    "message": "无法更改 Chrome 页面的音量，但可以静音。"
   },
   "reasonPdf": {
-    "message": "无法调节 PDF 查看器的音量，但可以静音。"
+    "message": "无法更改 PDF 查看器的音量，但可以静音。"
   },
   "reasonReload": {
-    "message": "请重新加载此标签页以调节音量。静音仍可使用。"
+    "message": "无法更改此标签页的音量，重新加载后即可。静音仍可使用。"
   }
 }

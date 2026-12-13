@@ -41,9 +41,6 @@
   "otherTabs": {
     "message": "Outras guias tocando som"
   },
-  "noOtherTabs": {
-    "message": "Nenhuma outra guia está tocando som."
-  },
   "jumpHint": {
     "message": "Clique no nome de uma guia para ir até ela."
   },
@@ -54,21 +51,21 @@
     "message": "Sem título"
   },
   "reasonPage": {
-    "message": "Não é possível controlar esta página. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume nesta página. Ainda dá para desativar o som."
   },
   "reasonStore": {
-    "message": "Não é possível controlar a Chrome Web Store. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume na Chrome Web Store. Ainda dá para desativar o som."
   },
   "reasonFile": {
-    "message": "Ative \"Permitir acesso aos URLs de arquivo\" nos detalhes do Peridot para controlar arquivos. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume de arquivos até você ativar \"Permitir acesso aos URLs de arquivo\" nos detalhes do Peridot. Ainda dá para desativar o som."
   },
   "reasonChrome": {
-    "message": "Não é possível controlar as páginas do Chrome. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume nas páginas do Chrome. Ainda dá para desativar o som."
   },
   "reasonPdf": {
-    "message": "Não é possível controlar o leitor de PDF. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume no leitor de PDF. Ainda dá para desativar o som."
   },
   "reasonReload": {
-    "message": "Recarregue esta guia para controlar o volume dela. Ainda dá para desativar o som."
+    "message": "Não é possível mudar o volume desta guia até ela ser recarregada. Ainda dá para desativar o som."
   }
 }
