@@ -123,7 +123,7 @@
   }
 
   // Wires a bar + mute + reset to a tab id; returns a paint function.
-  function controls(id, { bar, mute, reset, reason, name, fav, muteClass }) {
+  function controls(id, { bar, mute, reset, reason, name, fav, muteClass, quiet }) {
     const input = bar.querySelector("input");
     const vals = bar.querySelectorAll(".val");
     const ctl = bar.parentElement;
@@ -139,9 +139,16 @@
       // Volume can't be changed there: the bar and reset are hidden and Mute gets a text label.
       ctl.classList.toggle("blocked", Boolean(why));
       input.disabled = Boolean(why);
+      // Current tab making no sound: the line under the name says so, muted or not (a muted tab
+      // that still plays stays audible). The bar shows the volume: Muted, or black/green when silent.
+      const still = Boolean(quiet) && !why && !tab.audible;
+      const silent = still && !muted;
+      bar.classList.toggle("silent", silent);
+      // Toggled, never rebuilt, so the line can fade and fold away (see .quiet in popup.css).
+      if (quiet) quiet.classList.toggle("off", !still);
       bar.style.setProperty("--p", (muted ? 0 : vol) + "%");
-      bar.style.setProperty("--fill", muted ? "#3a3d44" : "#b7d832");
-      bar.style.setProperty("--ink", muted ? "#e8e8ea" : "#161e06");
+      bar.style.setProperty("--fill", muted ? "#3a3d44" : silent ? "#26300c" : "#b7d832");
+      bar.style.setProperty("--ink", muted ? "#e8e8ea" : silent ? "#b7d832" : "#161e06");
       if (!dragging) input.value = String(vol);
       const label = muted ? t("muted") : t("percent", vol);
       for (const v of vals) v.textContent = label;
@@ -209,6 +216,7 @@
     name: $("curName"),
     fav: $("curFav"),
     muteClass: "btn sq",
+    quiet: $("curQuiet"),
   });
 
   async function refresh() {

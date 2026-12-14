@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "Cliquez sur le nom d’un onglet pour y accéder."
   },
+  "notPlaying": {
+    "message": "Aucun son pour le moment"
+  },
   "goToTab": {
     "message": "Accéder à cet onglet"
   },

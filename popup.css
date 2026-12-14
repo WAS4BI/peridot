@@ -24,6 +24,13 @@ img.fav { background: none; object-fit: contain; }
 
 .cur { padding: 4px 2px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 .cur .mq { flex: 1; font-size: 12px; }
+/* The line folds away (rows 1fr -> 0fr) as it fades, so the bar below glides up instead of jumping. */
+.quiet {
+  display: grid; grid-template-rows: 1fr; margin: -10px 2px 8px; padding-left: 24px; font-size: 11px; color: #9a9ca3;
+  transition: grid-template-rows .22s ease, margin .22s ease, opacity .22s ease, visibility .22s;
+}
+.quiet > p { margin: 0; min-height: 0; overflow: hidden; }
+.quiet.off { grid-template-rows: 0fr; margin-block: 0; opacity: 0; visibility: hidden; }
 .cur-ctl { display: flex; align-items: center; gap: 6px; }
 .sep { margin-top: 14px; border-bottom: 1px solid #2c2f34; }
 
@@ -49,12 +56,13 @@ img.fav { background: none; object-fit: contain; }
 /* bar slider (from the mockup) */
 @property --p { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --fill { syntax: '<color>'; inherits: true; initial-value: #b7d832; }
-.bar { position: relative; display: block; transition: --p .28s cubic-bezier(.2,.8,.2,1), --fill .22s ease; }
-.bar:active { transition: --fill .22s ease; }
+@property --rest { syntax: '<color>'; inherits: true; initial-value: #3b4714; }
+.bar { position: relative; display: block; transition: --p .28s cubic-bezier(.2,.8,.2,1), --fill .22s ease, --rest .22s ease; }
+.bar:active { transition: --fill .22s ease, --rest .22s ease; }
 .bar input[type=range] {
   -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0;
   border-radius: 8px; background: linear-gradient(to right, var(--fill) 0 var(--p), var(--rest, #3b4714) var(--p) 100%);
-  cursor: ew-resize;
+  cursor: ew-resize; box-shadow: inset 0 0 0 1px rgb(183 216 50 / 0); transition: box-shadow .22s ease;
 }
 .bar input[type=range]:focus-visible { outline: 2px solid #dcef7a; outline-offset: 2px; }
 .bar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 32px; border: 0; background: transparent; }
@@ -62,9 +70,13 @@ img.fav { background: none; object-fit: contain; }
 .bar.sm input[type=range]::-webkit-slider-thumb { height: 22px; }
 .bar .val {
   position: absolute; inset: 0; padding-left: 10px; color: #e8e8ea; display: flex; align-items: center;
-  font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; font-size: 14px;
+  font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; font-size: 14px; transition: color .22s ease;
 }
 .bar.sm .val { padding-left: 8px; font-size: 11.5px; }
+/* a tab that makes no sound right now: black bar, dark green level, green number (still draggable) */
+.bar.silent { --rest: #0c0d0f; }
+.bar.silent input[type=range] { box-shadow: inset 0 0 0 1px rgb(183 216 50 / .35); }
+.bar.silent .val { color: #b7d832; }
 .bar .val.ink { color: var(--ink); transition: color .22s ease; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 
 /* marquee for long names */
@@ -99,7 +111,7 @@ img.fav { background: none; object-fit: contain; }
 
 @media (prefers-reduced-motion: reduce) {
   .mq-host:hover .mq span, .mq-host.mq:hover span { animation: none; }
-  .bar, .bar .val, .bar .val.ink, .tablink, .ib, .btn, .ib svg, .btn svg { transition: none; }
+  .quiet, .bar, .bar input[type=range], .bar .val, .bar .val.ink, .tablink, .ib, .btn, .ib svg, .btn svg { transition: none; }
 }
 
-.init .bar, .init .bar .val.ink, .init .btn, .init .ib { transition: none; }
+.init .quiet, .init .bar, .init .bar input[type=range], .init .bar .val, .init .bar .val.ink, .init .btn, .init .ib { transition: none; }

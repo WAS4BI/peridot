@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "Haz clic en el nombre de una pestaña para ir a ella."
   },
+  "notPlaying": {
+    "message": "No está sonando ahora"
+  },
   "goToTab": {
     "message": "Ir a esta pestaña"
   },

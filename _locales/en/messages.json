@@ -59,6 +59,10 @@
     "message": "Click a tab's name to jump to it.",
     "description": "Small hint at the bottom of the popup."
   },
+  "notPlaying": {
+    "message": "Not playing right now",
+    "description": "Small grey line under the current tab's name when that tab makes no sound right now (and isn't muted)."
+  },
   "goToTab": {
     "message": "Go to this tab",
     "description": "Tooltip of a tab name in the list."

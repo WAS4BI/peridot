@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "Klicken Sie auf den Namen eines Tabs, um zu ihm zu wechseln."
   },
+  "notPlaying": {
+    "message": "Spielt gerade nichts ab"
+  },
   "goToTab": {
     "message": "Zu diesem Tab wechseln"
   },

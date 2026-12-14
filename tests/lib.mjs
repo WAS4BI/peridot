@@ -51,7 +51,8 @@ export async function startServer() {
 // (--mute-audio would silence both).
 // lang: Chrome UI language (also what chrome.i18n uses), e.g. "ja" or "pt-BR".
 // extension: false starts without Peridot; loadExtension() then installs it while tabs are open.
-export async function launch({ viewport = { width: 900, height: 600 }, args = [], lang = "en-US", extension = true } = {}) {
+// extRoot: load Peridot from another folder (e.g. a checkout of an older version, for before/after shots).
+export async function launch({ viewport = { width: 900, height: 600 }, args = [], lang = "en-US", extension = true, extRoot = root } = {}) {
   const profile = mkdtempSync(path.join(tmpdir(), "peridot-test-"));
   const ctx = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
@@ -62,7 +63,7 @@ export async function launch({ viewport = { width: 900, height: 600 }, args = []
     args: [
       "--disable-audio-output",
       `--lang=${lang}`,
-      ...(extension ? [`--disable-extensions-except=${root}`, `--load-extension=${root}`] : ["--enable-unsafe-extension-debugging"]),
+      ...(extension ? [`--disable-extensions-except=${extRoot}`, `--load-extension=${extRoot}`] : ["--enable-unsafe-extension-debugging"]),
       "--autoplay-policy=no-user-gesture-required",
       "--auto-accept-this-tab-capture",
       ...args,
@@ -78,7 +79,7 @@ export async function launch({ viewport = { width: 900, height: 600 }, args = []
   // Installs Peridot the way "Load unpacked" does (fires onInstalled). Returns its id.
   async function loadExtension() {
     const cdp = await ctx.browser().newBrowserCDPSession();
-    const { id } = await cdp.send("Extensions.loadUnpacked", { path: root });
+    const { id } = await cdp.send("Extensions.loadUnpacked", { path: extRoot });
     return id;
   }
 

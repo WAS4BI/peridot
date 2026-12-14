@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "Clique no nome de uma guia para ir até ela."
   },
+  "notPlaying": {
+    "message": "Não está tocando agora"
+  },
   "goToTab": {
     "message": "Ir para esta guia"
   },

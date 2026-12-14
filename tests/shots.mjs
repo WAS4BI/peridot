@@ -179,6 +179,8 @@ console.log("[screenshots]");
   const popup = await openPopup(cur.id, 600);
   const rows = await popup.locator(".row").count();
   check(rows === 3, `popup lists the 3 other playing tabs (${rows})`);
+  const hint1 = await popup.locator("#curQuiet").isVisible();
+  check(!hint1, `current tab playing: no "not playing" hint (${hint1})`);
   await popup.locator("body").screenshot({ path: path.join(shots, "popup-list.png") });
 
   // Live update: a tab stops being listed when it closes.
@@ -208,6 +210,10 @@ console.log("[screenshots]");
     const vis = (sel) => Boolean(document.querySelector(sel)?.offsetParent);
     return { section: vis("#others"), heading: vis("h2.others"), hint: vis(".hint"), height: document.body.offsetHeight };
   });
+  // Chrome keeps a tab audible for a moment after it pauses, so the hint may come a little later.
+  await popupEmpty.waitForSelector("#curQuiet", { state: "visible", timeout: 5000 }).catch(() => {});
+  const hint2 = await popupEmpty.locator("#curQuiet").textContent();
+  check(await popupEmpty.locator("#curQuiet").isVisible() && hint2 === "Not playing right now", `current tab silent: hint "${hint2}"`);
   const e1 = await othersShown();
   check(!e1.section && !e1.heading && !e1.hint, `no other tab playing: no "other tabs" heading, list or hint (${JSON.stringify(e1)})`);
   await popupEmpty.locator("body").screenshot({ path: path.join(shots, "popup-empty.png") });
@@ -242,6 +248,7 @@ console.log("[screenshots]");
   check(!b1.bar && !b1.reset && b1.mute && b1.labelShown && b1.label === "Mute" && /^Volume can't be changed/.test(b1.reason),
     `chrome:// page: only Mute, labelled (${JSON.stringify(b1)})`);
   check(await popupOff.locator("#curBar input").isDisabled(), "chrome:// page: hidden bar is also disabled");
+  check(!(await popupOff.locator("#curQuiet").isVisible()), `chrome:// page: no "not playing" hint`);
   await popupOff.locator("body").screenshot({ path: path.join(shots, "popup-disabled.png") });
   await popupOff.click("#curMute");
   await popupOff.waitForTimeout(300);

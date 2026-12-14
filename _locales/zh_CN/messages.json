@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "点击标签页名称即可切换到该标签页。"
   },
+  "notPlaying": {
+    "message": "当前没有播放声音"
+  },
   "goToTab": {
     "message": "转到此标签页"
   },

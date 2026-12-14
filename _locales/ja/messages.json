@@ -44,6 +44,9 @@
   "jumpHint": {
     "message": "タブ名をクリックするとそのタブに移動します。"
   },
+  "notPlaying": {
+    "message": "現在は再生されていません"
+  },
   "goToTab": {
     "message": "このタブに移動"
   },
