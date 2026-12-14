@@ -13,9 +13,14 @@ tab keeps its volume across reloads. Entries are removed when the tab closes.
 Shows each site's icon next to its tab in the popup. The icons are read from Chrome's own cache,
 so the popup doesn't contact any site. Nothing is stored or sent.
 
+**scripting**
+Adds Peridot's own volume script to tabs that were already open when Peridot is installed or
+updated, so their volume works right away without a reload. It only runs the files packaged with
+Peridot, never code from the network, and doesn't read anything from the page.
+
 **Host permissions / content scripts on all URLs (`<all_urls>`)**
 The volume has to be applied to whatever page the user plays sound on, including frames, from
-the moment the page starts. A script in the page scales its audio and video elements and Web
+the moment the page starts, and to tabs that were already open when Peridot was installed or updated. A script in the page scales its audio and video elements and Web
 Audio output by the tab's volume. It doesn't read page text, form data or browsing history and
 makes no network requests.
 
