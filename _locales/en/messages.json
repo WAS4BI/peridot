@@ -94,5 +94,21 @@
   "reasonReload": {
     "message": "Volume can't be changed on this tab until it's reloaded. Mute still works.",
     "description": "Next to the mute button of a tab whose volume can't be changed: Peridot couldn't reach the page without a reload."
+  },
+  "privateTab": {
+    "message": "Private tab",
+    "description": "Stands in for the name of a private (incognito) tab until the eye button next to it is clicked."
+  },
+  "showName": {
+    "message": "Show name",
+    "description": "Tooltip and label of the eye button that reveals a private tab's name."
+  },
+  "hideName": {
+    "message": "Hide name",
+    "description": "Tooltip and label of the eye button that hides a private tab's name again."
+  },
+  "site": {
+    "message": "Site",
+    "description": "Screen-reader label of a tab's icon; its site is read as the description (the bubble shown on hover and focus)."
   }
 }

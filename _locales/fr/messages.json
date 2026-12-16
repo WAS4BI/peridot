@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "Impossible de modifier le volume de cet onglet tant qu’il n’est pas actualisé. Vous pouvez couper le son."
+  },
+  "privateTab": {
+    "message": "Onglet privé"
+  },
+  "showName": {
+    "message": "Afficher le nom"
+  },
+  "hideName": {
+    "message": "Masquer le nom"
+  },
+  "site": {
+    "message": "Site"
   }
 }

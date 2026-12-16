@@ -281,7 +281,7 @@ check(parseInt(v.val) === 100, `Reset: back to 100% (${v.val})`);
 await page.click("label:has(#curChrome)");
 await after();
 v = await view();
-check(!v.barShown && v.hint === null && v.name.startsWith("chrome://"), `Chrome page: only Mute, no hint (${JSON.stringify(v)})`);
+check(!v.barShown && v.hint === null && v.name === "Settings", `Chrome page: only Mute, no hint (${JSON.stringify(v)})`);
 await page.click("label:has(#curChrome)");
 await after();
 v = await view();

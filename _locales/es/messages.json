@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "No se puede cambiar el volumen de esta pestaña hasta que la vuelvas a cargar. Silenciar sí funciona."
+  },
+  "privateTab": {
+    "message": "Pestaña privada"
+  },
+  "showName": {
+    "message": "Mostrar nombre"
+  },
+  "hideName": {
+    "message": "Ocultar nombre"
+  },
+  "site": {
+    "message": "Sitio"
   }
 }

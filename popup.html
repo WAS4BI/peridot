@@ -17,6 +17,10 @@
   <div class="cur mq-host">
     <span id="curFav" class="fav"></span>
     <div class="mq mono"><span id="curName"></span></div>
+    <button type="button" id="curEye" class="ib eye" hidden aria-pressed="false" aria-label="Show name" title="Show name" data-i18n-aria-label="showName" data-i18n-title="showName">
+      <svg class="on-hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      <svg class="on-shown" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path><path d="m2 2 20 20"></path></svg>
+    </button>
   </div>
   <!-- Only shown while the current tab makes no sound, muted or not ("off" hides it, animated). -->
   <div id="curQuiet" class="quiet off"><p data-i18n="notPlaying">Not playing right now</p></div>
@@ -50,6 +54,10 @@
       <div class="row-top">
         <span class="fav"></span>
         <a href="#" class="tablink mq-host mq" title="Go to this tab" data-i18n-title="goToTab"><span></span></a>
+        <button type="button" class="ib eye" hidden aria-pressed="false" aria-label="Show name" title="Show name" data-i18n-aria-label="showName" data-i18n-title="showName">
+          <svg class="on-hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <svg class="on-shown" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 5.2A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.6 9.6 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path><path d="m2 2 20 20"></path></svg>
+        </button>
       </div>
       <div class="row-ctl">
         <label class="bar sm">
@@ -68,6 +76,9 @@
       <p class="reason" hidden></p>
     </div>
   </template>
+
+  <!-- Incognito glyph (hat and glasses): the icon of a private tab whose name is hidden. -->
+  <template id="glyphTpl"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.4 2.6a1 1 0 0 1 1.2-.7L8 2.5l2.4-.6a1 1 0 0 1 1.2.7L12.6 7H3.4Z"></path><rect x="1" y="7.5" width="14" height="1.6" rx=".8"></rect><path fill="none" stroke="currentColor" stroke-width="1.4" d="M6.6 12.4h2.8"></path><circle cx="4.4" cy="12.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"></circle><circle cx="11.6" cy="12.4" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"></circle></svg></template>
 
   <script src="popup.js"></script>
 </body>

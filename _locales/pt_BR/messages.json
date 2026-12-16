@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "Não é possível mudar o volume desta guia até ela ser recarregada. Ainda dá para desativar o som."
+  },
+  "privateTab": {
+    "message": "Guia anônima"
+  },
+  "showName": {
+    "message": "Mostrar nome"
+  },
+  "hideName": {
+    "message": "Ocultar nome"
+  },
+  "site": {
+    "message": "Site"
   }
 }

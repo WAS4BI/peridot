@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "无法更改此标签页的音量，重新加载后即可。静音仍可使用。"
+  },
+  "privateTab": {
+    "message": "无痕标签页"
+  },
+  "showName": {
+    "message": "显示名称"
+  },
+  "hideName": {
+    "message": "隐藏名称"
+  },
+  "site": {
+    "message": "网站"
   }
 }

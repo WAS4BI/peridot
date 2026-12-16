@@ -2,6 +2,12 @@
 
 html, body { margin: 0; background: #17181b; color: #e8e8ea; }
 
+/* Accent of a tab's bar: peridot green, or the private accent on a private (incognito) tab.
+   acc: the level, acc-ink: the number over it, acc-rest: the track, acc-dim: the level when silent,
+   acc-hi: focus rings and hovers. */
+:root { --acc: #b7d832; --acc-ink: #161e06; --acc-rest: #3b4714; --acc-dim: #26300c; --acc-hi: #dcef7a; }
+.priv { --acc: #b99cff; --acc-ink: #170d2e; --acc-rest: #3a2d5e; --acc-dim: #2b2147; --acc-hi: #d9caff; }
+
 body {
   width: 300px;
   padding: 14px 16px 12px;
@@ -21,6 +27,44 @@ h2.others { margin-top: 14px; }
 
 .fav { width: 16px; height: 16px; border-radius: 4px; flex: none; background: #3a3d44; display: block; }
 img.fav { background: none; object-fit: contain; }
+
+/* Private tab: the incognito glyph while its name is hidden; once shown, its icon wears a small badge. */
+.fav.glyph { background: transparent; color: var(--acc); }
+.fav.glyph svg { display: block; }
+.priv .fav { position: relative; }
+.priv .fav:not(.glyph)::after {
+  content: ""; position: absolute; right: -5px; bottom: -5px; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%2306221f'%3E%3Cpath d='M4.4 2.6a1 1 0 0 1 1.2-.7L8 2.5l2.4-.6a1 1 0 0 1 1.2.7L12.6 7H3.4Z'/%3E%3Crect x='1' y='7.5' width='14' height='1.6' rx='.8'/%3E%3Ccircle cx='4.4' cy='12.4' r='2.4'/%3E%3Ccircle cx='11.6' cy='12.4' r='2.4'/%3E%3C/svg%3E") center / 8px no-repeat;
+  box-shadow: 0 0 0 2px #17181b;
+}
+/* The site of a tab: a bubble over its icon on hover and keyboard focus (placed by siteTip in popup.js). */
+.fav:focus-visible { outline: 2px solid var(--acc-hi); outline-offset: 2px; }
+.tip {
+  position: fixed; z-index: 1; left: 0; top: 0; max-width: calc(100vw - 12px); padding: 4px 8px; border-radius: 6px;
+  background: #202226; border: 1px solid #2c2f34; color: #e8e8ea; font-size: 11px; line-height: 1.35;
+  white-space: nowrap; box-shadow: 0 4px 14px #0007;
+  pointer-events: none; opacity: 0; visibility: hidden; transform: scale(.6); transform-origin: var(--arrow, 50%) 100%;
+  transition: opacity .1s ease, transform .1s ease, visibility .1s; /* leaving: a quick shrink and fade */
+}
+.tip.below { transform-origin: var(--arrow, 50%) 0; }
+/* It pops out of the icon like a bubble: scales up with a slight overshoot. */
+.tip.show {
+  opacity: 1; visibility: visible; transform: none;
+  transition: opacity .12s ease, transform .2s cubic-bezier(.34, 1.56, .64, 1), visibility 0s;
+}
+.tip > span { display: block; overflow: hidden; text-overflow: ellipsis; }
+/* the arrow, pointing at the icon */
+.tip::after {
+  content: ""; position: absolute; left: calc(var(--arrow, 50%) - 4px); bottom: -5px; width: 8px; height: 8px;
+  background: #202226; border: solid #2c2f34; border-width: 0 1px 1px 0; transform: rotate(45deg);
+}
+.tip.below::after { bottom: auto; top: -5px; border-width: 1px 0 0 1px; }
+
+/* The show/hide name button sits on the name line without making it taller. */
+.ib[hidden] { display: none; }
+.eye { margin-block: -6px; }
+.eye[aria-pressed="false"] .on-shown, .eye[aria-pressed="true"] .on-hidden { display: none; }
+.priv .eye { color: var(--acc); }
 
 .cur { padding: 4px 2px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 .cur .mq { flex: 1; font-size: 12px; }
@@ -57,14 +101,14 @@ img.fav { background: none; object-fit: contain; }
 @property --p { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 @property --fill { syntax: '<color>'; inherits: true; initial-value: #b7d832; }
 @property --rest { syntax: '<color>'; inherits: true; initial-value: #3b4714; }
-.bar { position: relative; display: block; transition: --p .28s cubic-bezier(.2,.8,.2,1), --fill .22s ease, --rest .22s ease; }
+.bar { --rest: var(--acc-rest); position: relative; display: block; transition: --p .28s cubic-bezier(.2,.8,.2,1), --fill .22s ease, --rest .22s ease; }
 .bar:active { transition: --fill .22s ease, --rest .22s ease; }
 .bar input[type=range] {
   -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 32px; margin: 0;
-  border-radius: 8px; background: linear-gradient(to right, var(--fill) 0 var(--p), var(--rest, #3b4714) var(--p) 100%);
-  cursor: ew-resize; box-shadow: inset 0 0 0 1px rgb(183 216 50 / 0); transition: box-shadow .22s ease;
+  border-radius: 8px; background: linear-gradient(to right, var(--fill) 0 var(--p), var(--rest) var(--p) 100%);
+  cursor: ew-resize; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .22s ease;
 }
-.bar input[type=range]:focus-visible { outline: 2px solid #dcef7a; outline-offset: 2px; }
+.bar input[type=range]:focus-visible { outline: 2px solid var(--acc-hi); outline-offset: 2px; }
 .bar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 32px; border: 0; background: transparent; }
 .bar.sm input[type=range] { height: 22px; border-radius: 6px; }
 .bar.sm input[type=range]::-webkit-slider-thumb { height: 22px; }
@@ -73,10 +117,10 @@ img.fav { background: none; object-fit: contain; }
   font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; font-size: 14px; transition: color .22s ease;
 }
 .bar.sm .val { padding-left: 8px; font-size: 11.5px; }
-/* a tab that makes no sound right now: black bar, dark green level, green number (still draggable) */
+/* a tab that makes no sound right now: black bar, dark accent level, accent number (still draggable) */
 .bar.silent { --rest: #0c0d0f; }
-.bar.silent input[type=range] { box-shadow: inset 0 0 0 1px rgb(183 216 50 / .35); }
-.bar.silent .val { color: #b7d832; }
+.bar.silent input[type=range] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent); }
+.bar.silent .val { color: var(--acc); }
 .bar .val.ink { color: var(--ink); transition: color .22s ease; clip-path: inset(0 calc(100% - var(--p)) 0 0); }
 
 /* marquee for long names */
@@ -104,14 +148,15 @@ img.fav { background: none; object-fit: contain; }
 .ib, .btn { transition: background-color .22s ease, color .22s ease, border-color .22s ease; }
 .ib svg, .btn svg { transition: transform .15s ease; }
 .ib:active svg, .btn:active svg { transform: scale(.85); }
-.btn:focus-visible, .ib:focus-visible, .tablink:focus-visible { outline: 2px solid #dcef7a; outline-offset: 1px; }
+.btn:focus-visible, .ib:focus-visible, .tablink:focus-visible { outline: 2px solid var(--acc-hi); outline-offset: 1px; }
 
 .tablink { color: #e8e8ea; text-decoration: none; transition: color .22s ease; }
-.tablink:hover { color: #dcef7a; }
+.tablink:hover { color: var(--acc-hi); }
 
 @media (prefers-reduced-motion: reduce) {
   .mq-host:hover .mq span, .mq-host.mq:hover span { animation: none; }
-  .quiet, .bar, .bar input[type=range], .bar .val, .bar .val.ink, .tablink, .ib, .btn, .ib svg, .btn svg { transition: none; }
+  .tip, .tip.show { transform: none; }
+  .tip, .tip.show, .quiet, .bar, .bar input[type=range], .bar .val, .bar .val.ink, .tablink, .ib, .btn, .ib svg, .btn svg { transition: none; }
 }
 
 .init .quiet, .init .bar, .init .bar input[type=range], .init .bar .val, .init .bar .val.ink, .init .btn, .init .ib { transition: none; }

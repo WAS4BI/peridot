@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "このタブは再読み込みするまで音量を変更できません。ミュートは使えます。"
+  },
+  "privateTab": {
+    "message": "シークレット タブ"
+  },
+  "showName": {
+    "message": "名前を表示"
+  },
+  "hideName": {
+    "message": "名前を隠す"
+  },
+  "site": {
+    "message": "サイト"
   }
 }

@@ -32,6 +32,9 @@
   const reachable = new Map(); // id -> { url, ok }
   const shown = new Set(); // other tabs listed during this popup session
   const rows = new Map(); // id -> controls
+  // Private (incognito) tabs whose name was revealed with the eye button. Only while this popup is open.
+  const revealed = new Set();
+  const GLYPH = $("glyphTpl").content.firstElementChild;
 
   function hostOf(url) {
     try {
@@ -43,10 +46,55 @@
       return "";
     }
   }
+  // The title alone; the site is in the bubble on the icon (siteTip).
   function nameOf(tab) {
-    const host = hostOf(tab.url || tab.pendingUrl || "");
     const title = tab.title && tab.title !== tab.url ? tab.title : "";
-    return [host, title].filter(Boolean).join(" · ") || t("untitled");
+    return title || hostOf(tab.url || tab.pendingUrl || "") || t("untitled");
+  }
+
+  // A small bubble with the tab's site over its icon, on hover and keyboard focus. Placed above the
+  // icon (below when there's no room) and kept inside the popup's edges.
+  let tips = 0;
+  let openTip = null;
+  function siteTip(slot) {
+    const tip = document.createElement("span");
+    tip.className = "tip mono";
+    tip.id = "tip" + ++tips;
+    tip.setAttribute("role", "tooltip");
+    tip.append(document.createElement("span")); // the text (cut short with an ellipsis if long)
+    slot.after(tip);
+    slot.setAttribute("role", "img");
+    slot.setAttribute("aria-label", t("site"));
+    slot.setAttribute("aria-describedby", tip.id);
+    const show = () => {
+      if (!tip.textContent) return;
+      // Only one bubble at a time: one still open elsewhere goes at once, without its exit animation.
+      if (openTip && openTip !== tip) {
+        openTip.style.transition = "none";
+        openTip.classList.remove("show");
+        void openTip.offsetWidth;
+        openTip.style.transition = "";
+      }
+      openTip = tip;
+      const s = slot.getBoundingClientRect();
+      const w = tip.offsetWidth;
+      const h = tip.offsetHeight;
+      const mid = s.left + s.width / 2;
+      const left = Math.max(6, Math.min(mid - w / 2, document.documentElement.clientWidth - 6 - w));
+      const below = s.top - h - 8 < 4;
+      tip.classList.toggle("below", below);
+      tip.style.left = left + "px";
+      tip.style.top = (below ? s.bottom + 8 : s.top - h - 8) + "px";
+      tip.style.setProperty("--arrow", mid - left + "px");
+      tip.classList.add("show");
+    };
+    const hide = () => tip.classList.remove("show");
+    slot.addEventListener("mouseenter", show);
+    slot.addEventListener("focus", show);
+    slot.addEventListener("mouseleave", () => slot !== document.activeElement && hide());
+    slot.addEventListener("blur", hide);
+    slot.addEventListener("keydown", (e) => e.key === "Escape" && hide());
+    return tip;
   }
 
   // Why a tab can't be controlled, or null if it can.
@@ -122,12 +170,22 @@
     slot.append(img);
   }
 
+  // A private tab's name is hidden: the incognito glyph stands in for its icon.
+  function setGlyph(slot) {
+    if (slot.dataset.src === "glyph") return;
+    slot.dataset.src = "glyph";
+    slot.style.background = "";
+    slot.replaceChildren(GLYPH.cloneNode(true));
+  }
+
   // Wires a bar + mute + reset to a tab id; returns a paint function.
-  function controls(id, { bar, mute, reset, reason, name, fav, muteClass, quiet }) {
+  // priv: the elements that take the private look; eye: the show/hide name button.
+  function controls(id, { bar, mute, reset, reason, name, fav, muteClass, quiet, priv, eye }) {
     const input = bar.querySelector("input");
     const vals = bar.querySelectorAll(".val");
     const ctl = bar.parentElement;
     const lbl = mute.querySelector(".lbl");
+    const tip = siteTip(fav);
     let dragging = false;
 
     function paint() {
@@ -147,8 +205,9 @@
       // Toggled, never rebuilt, so the line can fade and fold away (see .quiet in popup.css).
       if (quiet) quiet.classList.toggle("off", !still);
       bar.style.setProperty("--p", (muted ? 0 : vol) + "%");
-      bar.style.setProperty("--fill", muted ? "#3a3d44" : silent ? "#26300c" : "#b7d832");
-      bar.style.setProperty("--ink", muted ? "#e8e8ea" : silent ? "#b7d832" : "#161e06");
+      // Colors come from the accent variables in popup.css (green, or the private accent on .priv).
+      bar.style.setProperty("--fill", muted ? "#3a3d44" : silent ? "var(--acc-dim)" : "var(--acc)");
+      bar.style.setProperty("--ink", muted ? "#e8e8ea" : silent ? "var(--acc)" : "var(--acc-ink)");
       if (!dragging) input.value = String(vol);
       const label = muted ? t("muted") : t("percent", vol);
       for (const v of vals) v.textContent = label;
@@ -158,9 +217,23 @@
       lbl.textContent = mute.title;
       reason.hidden = !why;
       reason.textContent = why || "";
-      name.textContent = nameOf(tab);
-      if (bar.classList.contains("sm")) input.setAttribute("aria-label", t("volumeOf", nameOf(tab)));
-      setFav(fav, tab);
+      // Private tab: its name and icon stay out of the page until the eye is clicked.
+      const hidden = Boolean(tab.incognito) && !revealed.has(id);
+      for (const el of priv) el.classList.toggle("priv", Boolean(tab.incognito));
+      eye.hidden = !tab.incognito;
+      eye.setAttribute("aria-pressed", String(!hidden));
+      eye.title = t(hidden ? "showName" : "hideName");
+      eye.setAttribute("aria-label", eye.title);
+      fav.classList.toggle("glyph", hidden);
+      const shownName = hidden ? t("privateTab") : nameOf(tab);
+      name.textContent = shownName;
+      if (bar.classList.contains("sm")) input.setAttribute("aria-label", t("volumeOf", shownName));
+      if (hidden) setGlyph(fav);
+      else setFav(fav, tab);
+      // A hidden private tab doesn't give away its site either.
+      tip.firstChild.textContent = hidden ? t("privateTab") : hostOf(tab.url || tab.pendingUrl || "");
+      if (tip.textContent) fav.tabIndex = 0;
+      else fav.removeAttribute("tabindex");
     }
 
     input.addEventListener("pointerdown", () => (dragging = true));
@@ -175,6 +248,10 @@
       const tab = tabs.get(id);
       if (!tab) return;
       setMuted(id, !(tab.mutedInfo && tab.mutedInfo.muted));
+      paint();
+    });
+    eye.addEventListener("click", () => {
+      if (!revealed.delete(id)) revealed.add(id);
       paint();
     });
     reset.addEventListener("click", () => {
@@ -204,6 +281,8 @@
       name: link.querySelector("span"),
       fav: el.querySelector(".fav"),
       muteClass: "ib mute",
+      priv: [el],
+      eye: el.querySelector(".eye"),
     });
     return { el, paint };
   }
@@ -217,6 +296,8 @@
     fav: $("curFav"),
     muteClass: "btn sq",
     quiet: $("curQuiet"),
+    priv: [$("curFav").parentElement, $("curBar").parentElement],
+    eye: $("curEye"),
   });
 
   async function refresh() {

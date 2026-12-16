@@ -70,5 +70,17 @@
   },
   "reasonReload": {
     "message": "Die Lautstärke dieses Tabs lässt sich erst nach dem Neuladen ändern. Stummschalten funktioniert."
+  },
+  "privateTab": {
+    "message": "Privater Tab"
+  },
+  "showName": {
+    "message": "Namen anzeigen"
+  },
+  "hideName": {
+    "message": "Namen ausblenden"
+  },
+  "site": {
+    "message": "Website"
   }
 }
