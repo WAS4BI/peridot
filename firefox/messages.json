@@ -1,0 +1,55 @@
+{
+  "_comment": "Firefox build only: these messages replace the ones in _locales/<code>/messages.json (tests/pack.mjs). Chrome wording that doesn't fit Firefox: the description, the add-ons site, Firefox's own pages, local files (Firefox never lets extensions into them) and Firefox's name for private tabs.",
+  "en": {
+    "extDescription": "Volume control for each Firefox tab. Turn one tab down, mute another, and see every tab playing sound.",
+    "reasonStore": "Volume can't be changed on the add-ons site. Mute still works.",
+    "reasonFile": "Volume can't be changed on local files in Firefox. Mute still works.",
+    "reasonChrome": "Volume can't be changed on Firefox pages. Mute still works."
+  },
+  "de": {
+    "extDescription": "Lautstärke für jeden Firefox-Tab einzeln. Einen Tab leiser stellen, einen anderen stummschalten und alle Tabs mit Ton sehen.",
+    "reasonStore": "Die Lautstärke lässt sich auf der Add-ons-Website nicht ändern. Stummschalten funktioniert.",
+    "reasonFile": "Die Lautstärke lässt sich in Firefox bei lokalen Dateien nicht ändern. Stummschalten funktioniert.",
+    "reasonChrome": "Die Lautstärke lässt sich auf Firefox-Seiten nicht ändern. Stummschalten funktioniert."
+  },
+  "es": {
+    "extDescription": "Control de volumen para cada pestaña de Firefox. Baja una, silencia otra y mira todas las pestañas que reproducen sonido.",
+    "reasonStore": "No se puede cambiar el volumen en el sitio de complementos. Silenciar sí funciona.",
+    "reasonFile": "En Firefox no se puede cambiar el volumen de archivos locales. Silenciar sí funciona.",
+    "reasonChrome": "No se puede cambiar el volumen en las páginas de Firefox. Silenciar sí funciona."
+  },
+  "fr": {
+    "extDescription": "Réglez le volume de chaque onglet Firefox. Baissez-en un, coupez le son d’un autre et affichez tous les onglets qui émettent du son.",
+    "reasonStore": "Impossible de modifier le volume sur le site des modules complémentaires. Vous pouvez couper le son.",
+    "reasonFile": "Impossible de modifier le volume des fichiers locaux dans Firefox. Vous pouvez couper le son.",
+    "reasonChrome": "Impossible de modifier le volume des pages Firefox. Vous pouvez couper le son."
+  },
+  "ja": {
+    "extDescription": "Firefox のタブごとに音量を調整。あるタブは小さく、別のタブはミュートにして、音が出ているタブをすべて確認できます。",
+    "reasonStore": "アドオンサイトでは音量を変更できません。ミュートは使えます。",
+    "reasonFile": "Firefox ではローカルファイルの音量を変更できません。ミュートは使えます。",
+    "reasonChrome": "Firefox のページでは音量を変更できません。ミュートは使えます。",
+    "privateTab": "プライベートタブ"
+  },
+  "pt_BR": {
+    "extDescription": "Controle de volume para cada guia do Firefox. Abaixe uma guia, desative o som de outra e veja todas as guias com som.",
+    "reasonStore": "Não é possível mudar o volume no site de extensões. Ainda dá para desativar o som.",
+    "reasonFile": "Não é possível mudar o volume de arquivos locais no Firefox. Ainda dá para desativar o som.",
+    "reasonChrome": "Não é possível mudar o volume nas páginas do Firefox. Ainda dá para desativar o som.",
+    "privateTab": "Guia privativa"
+  },
+  "ru": {
+    "extDescription": "Громкость для каждой вкладки Firefox. Сделайте одну тише, выключите звук на другой и следите за всеми вкладками со звуком.",
+    "reasonStore": "Громкость нельзя изменить на сайте дополнений. Звук можно выключить.",
+    "reasonFile": "В Firefox громкость локальных файлов изменить нельзя. Звук можно выключить.",
+    "reasonChrome": "Громкость нельзя изменить на страницах Firefox. Звук можно выключить.",
+    "privateTab": "Приватная вкладка"
+  },
+  "zh_CN": {
+    "extDescription": "为每个 Firefox 标签页单独调节音量。调低一个标签页，将另一个静音，并查看所有正在播放声音的标签页。",
+    "reasonStore": "无法更改附加组件网站的音量，但可以静音。",
+    "reasonFile": "Firefox 中无法更改本地文件的音量，但可以静音。",
+    "reasonChrome": "无法更改 Firefox 页面的音量，但可以静音。",
+    "privateTab": "隐私标签页"
+  }
+}

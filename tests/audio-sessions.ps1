@@ -1,6 +1,8 @@
 # Lists Windows audio sessions owned by processes whose command line contains -Match.
 # Used by shots.mjs to prove the test browser never opens a real audio output.
-param([string]$Match = "ms-playwright")
+# -Tree also counts their child processes, and theirs (Firefox's content and audio processes don't
+# carry the profile path on their command line).
+param([string]$Match = "ms-playwright", [switch]$Tree)
 $code = @'
 using System;
 using System.Runtime.InteropServices;
@@ -56,6 +58,13 @@ public static class AudioSessions {
 Add-Type -TypeDefinition $code
 # Audio sessions (state 1 = active) owned by processes whose command line contains $Match.
 $pw = @{}
-Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($Match) } | ForEach-Object { $pw[[uint32]$_.ProcessId] = $true }
+$procs = Get-CimInstance Win32_Process
+$procs | Where-Object { $_.CommandLine -and $_.CommandLine.Contains($Match) } | ForEach-Object { $pw[[uint32]$_.ProcessId] = $true }
+if ($Tree) {
+  do {
+    $n = $pw.Count
+    $procs | Where-Object { $pw.ContainsKey([uint32]$_.ParentProcessId) } | ForEach-Object { $pw[[uint32]$_.ProcessId] = $true }
+  } while ($pw.Count -ne $n)
+}
 $hits = [AudioSessions]::List() | Where-Object { $pw.ContainsKey([uint32]($_.Split(':')[0])) }
 "$($pw.Count) processes, audio sessions: [$($hits -join ', ')]"
