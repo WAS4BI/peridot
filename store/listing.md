@@ -33,7 +33,7 @@ PRIVATE
 - No account, no ads, no tracking, no network requests.
 - Nothing is saved to disk, and a tab's volume is forgotten when you close it.
 - Works in private (incognito) windows too, once you turn on "Allow in Incognito" for Peridot. Private tabs show with their name hidden until you click the eye.
-- Open source: https://github.com/WAS4BI/peridot
+- Source code: https://github.com/WAS4BI/peridot
 
 Good to know: Peridot turns tabs down, it doesn't boost them past 100%. On Chrome's own pages and the Web Store, only mute works.
 

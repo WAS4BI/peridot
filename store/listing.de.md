@@ -31,7 +31,7 @@ PRIVAT
 - Kein Konto, keine Werbung, kein Tracking, keine Netzwerkanfragen.
 - Nichts wird auf der Festplatte gespeichert, und die Lautstärke eines Tabs wird vergessen, wenn Sie ihn schließen.
 - Funktioniert auch in privaten Fenstern (Inkognito), wenn Sie für Peridot „Im Inkognitomodus zulassen“ aktivieren. Private Tabs erscheinen mit verborgenem Namen, bis Sie auf das Auge klicken.
-- Open Source: https://github.com/WAS4BI/peridot
+- Quellcode: https://github.com/WAS4BI/peridot
 
 Gut zu wissen: Peridot macht Tabs leiser, aber nicht lauter als 100 %. Auf Chrome-eigenen Seiten und im Chrome Web Store funktioniert nur das Stummschalten.
 

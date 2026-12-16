@@ -98,3 +98,8 @@ node pack.mjs             # dist/peridot-<version>.zip for the Web Store
   without `play()` from script) are only caught once the volume changes again.
 - Plugins and sound from browser features outside the page (for example the PDF viewer) are
   only affected by Mute.
+
+## License
+
+All rights reserved. The code is public so you can read and review it, but no permission is
+granted to copy, modify or redistribute it. See [LICENSE](LICENSE).

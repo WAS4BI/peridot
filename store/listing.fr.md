@@ -31,7 +31,7 @@ CONFIDENTIALITÉ
 - Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
 - Rien n’est enregistré sur le disque, et le volume d’un onglet est oublié quand vous le fermez.
 - Fonctionne aussi dans les fenêtres privées (navigation privée) une fois « Autoriser en mode navigation privée » activé pour Peridot. Les onglets privés s’affichent avec leur nom masqué jusqu’à ce que vous cliquiez sur l’œil.
-- Open source : https://github.com/WAS4BI/peridot
+- Code source : https://github.com/WAS4BI/peridot
 
 Bon à savoir : Peridot baisse le volume des onglets, il ne l’augmente pas au-delà de 100 %. Sur les pages de Chrome et sur le Chrome Web Store, seule la coupure du son fonctionne.
 

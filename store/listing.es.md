@@ -31,7 +31,7 @@ PRIVADO
 - Sin cuenta, sin anuncios, sin seguimiento, sin solicitudes de red.
 - No se guarda nada en el disco, y el volumen de una pestaña se olvida al cerrarla.
 - También funciona en ventanas privadas (incógnito) si activas "Permitir en modo incógnito" para Peridot. Las pestañas privadas aparecen con el nombre oculto hasta que haces clic en el ojo.
-- Código abierto: https://github.com/WAS4BI/peridot
+- Código fuente: https://github.com/WAS4BI/peridot
 
 Ten en cuenta: Peridot baja el volumen de las pestañas, no lo sube por encima del 100 %. En las páginas de Chrome y en la Chrome Web Store solo funciona silenciar.
 
