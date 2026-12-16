@@ -82,8 +82,15 @@ npx playwright install chromium
 node shots.mjs            # the checks, plus popup screenshots in test-shots/ (ignored by git)
 node reinject.mjs         # tabs open before install, reload or turning Peridot on work without a reload
 node i18n.mjs             # every locale: keys, Web Store lengths, popup per language (test-shots/i18n-<code>.png)
-node pack.mjs             # dist/peridot-<version>.zip for the Web Store
+node pack.mjs             # dist/peridot-<version>.zip for the Web Store, dist/peridot-<version>-firefox.zip for AMO
+node firefox.mjs          # the Firefox build (after pack.mjs) in a headless, silent Firefox with a throwaway profile
 ```
+
+The Firefox build is the same code with a Firefox manifest (made by `pack.mjs`: background
+scripts instead of a service worker, no `favicon` permission, the gecko id) and Firefox wording
+for a few messages (`firefox/messages.json`). `firefox.mjs` needs Firefox 128 or later installed
+(`FIREFOX=<path>` for another build) and fetches geckodriver through Selenium the first time. Lint
+the build with `npx web-ext lint --source-dir ../dist/firefox`.
 
 `HEADED=1 node shots.mjs` shows the browser.
 

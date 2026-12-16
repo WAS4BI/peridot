@@ -24,7 +24,17 @@
     const [t] = await chrome.tabs.query({ active: true, currentWindow: true });
     curId = t ? t.id : -1;
   }
+  // Firefox has no favicon cache for extensions, and blocks its own pages and Mozilla's sites
+  // instead of chrome:// and the Web Store. It never runs extension scripts in local files: there
+  // isAllowedFileSchemeAccess is always false, and the Firefox build words reasonFile for that.
+  const firefox = location.protocol === "moz-extension:";
   const fileAccess = await chrome.extension.isAllowedFileSchemeAccess();
+  // Firefox's default extensions.webextensions.restrictedDomains: no extension script runs there.
+  const MOZ_BLOCKED = new Set([
+    "accounts-static.cdn.mozilla.net", "accounts.firefox.com", "addons.cdn.mozilla.net", "api.accounts.firefox.com",
+    "content.cdn.mozilla.net", "discovery.addons.mozilla.org", "install.mozilla.org", "oauth.accounts.firefox.com",
+    "profile.accounts.firefox.com", "support.mozilla.org", "sync.services.mozilla.com",
+  ]);
 
   const vols = await chrome.storage.session.get(null);
   const volOf = (id) => vols[key(id)] ?? 100;
@@ -36,7 +46,8 @@
   const revealed = new Set();
   const GLYPH = $("glyphTpl").content.firstElementChild;
   // Chrome's "audible" follows the output, so a tab Peridot turned far down (3%, 0%) stops counting
-  // while it still plays. Those tabs are asked instead: id -> the page says it plays.
+  // while it still plays. Those tabs are asked instead: id -> the page says it plays. Firefox's
+  // "audible" also goes false on a muted tab (Chrome's stays true), so muted tabs are asked too.
   let playing = new Map();
   const sounding = (tab) => tab.audible || playing.get(tab.id) === true;
 
@@ -112,11 +123,14 @@
     if (u.hostname === "chromewebstore.google.com" || (u.hostname === "chrome.google.com" && u.pathname.startsWith("/webstore"))) {
       return t("reasonStore");
     }
+    // The Firefox build says "add-ons site" and "Firefox pages" in reasonStore and reasonChrome.
+    if (firefox && u.hostname === "addons.mozilla.org") return t("reasonStore");
+    if (firefox && MOZ_BLOCKED.has(u.hostname)) return t("reasonPage");
     if (u.protocol === "file:" && !fileAccess) {
       return t("reasonFile");
     }
     if (!/^(https?|file):$/.test(u.protocol) && u.href !== "about:blank") {
-      return u.protocol === "chrome:" ? t("reasonChrome") : t("reasonPage");
+      return u.protocol === "chrome:" || (firefox && u.protocol === "about:") ? t("reasonChrome") : t("reasonPage");
     }
     const r = reachable.get(tab.id);
     if (r && r.url === tab.url && !r.ok) {
@@ -159,8 +173,10 @@
   }
 
   // Icons come from Chrome's own cache, so the popup never contacts a site. No icon: grey square.
+  // Firefox: the tab's own favIconUrl, only as a data: URL (no request to the site either).
   function setFav(slot, tab) {
-    const k = tab.favIconUrl ? tab.url + " " + tab.favIconUrl : "";
+    const ok = tab.favIconUrl && (!firefox || tab.favIconUrl.startsWith("data:"));
+    const k = ok ? tab.url + " " + tab.favIconUrl : "";
     if (slot.dataset.src === k) return;
     slot.dataset.src = k;
     slot.replaceChildren();
@@ -170,7 +186,7 @@
     img.alt = "";
     img.onload = () => (slot.style.background = "transparent");
     img.onerror = () => img.remove();
-    img.src = chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(tab.url)}&size=32`);
+    img.src = firefox ? tab.favIconUrl : chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(tab.url)}&size=32`);
     slot.append(img);
   }
 
@@ -308,7 +324,7 @@
     const all = await chrome.tabs.query({});
     tabs.clear();
     for (const t of all) tabs.set(t.id, t);
-    const asked = all.filter((t) => !t.audible && !t.discarded && volOf(t.id) < 100);
+    const asked = all.filter((t) => !t.audible && !t.discarded && (volOf(t.id) < 100 || t.mutedInfo?.muted));
     const says = (id) => chrome.tabs.sendMessage(id, { type: "dial-playing" }).then((r) => r === true, () => false);
     playing = new Map(await Promise.all(asked.map(async (t) => [t.id, await says(t.id)])));
     const others = all.filter((t) => t.id !== curId && (sounding(t) || shown.has(t.id)));

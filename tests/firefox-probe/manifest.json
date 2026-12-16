@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Peridot test probe",
+  "version": "1.0",
+  "description": "Test helper for firefox.mjs: reports real media volumes and drives tabs. Never shipped.",
+  "permissions": [
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "probe.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "probe@peridot.test",
+      "strict_min_version": "128.0"
+    }
+  }
+}

@@ -112,6 +112,9 @@ img.fav { background: none; object-fit: contain; }
 .bar input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 1px; height: 32px; border: 0; background: transparent; }
 .bar.sm input[type=range] { height: 22px; border-radius: 6px; }
 .bar.sm input[type=range]::-webkit-slider-thumb { height: 22px; }
+/* Firefox draws its own round thumb unless told the same */
+.bar input[type=range]::-moz-range-thumb { appearance: none; width: 1px; height: 32px; border: 0; border-radius: 0; background: transparent; }
+.bar.sm input[type=range]::-moz-range-thumb { height: 22px; }
 .bar .val {
   position: absolute; inset: 0; padding-left: 10px; color: #e8e8ea; display: flex; align-items: center;
   font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; font-size: 14px; transition: color .22s ease;
