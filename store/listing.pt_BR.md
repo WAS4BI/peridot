@@ -30,8 +30,11 @@ NÃO ATRAPALHA
 PRIVADO
 - Sem conta, sem anúncios, sem rastreamento, sem solicitações de rede.
 - Nada é salvo no disco, e o volume de uma guia é esquecido quando você a fecha.
+- Também funciona em janelas anônimas, depois que você ativa "Permitir no modo anônimo" para o Peridot. As guias anônimas aparecem com o nome oculto até você clicar no olho.
 - Código aberto: https://github.com/WAS4BI/peridot
 
 Bom saber: o Peridot abaixa o volume das guias, mas não o aumenta acima de 100%. Nas páginas do próprio Chrome e na Chrome Web Store, só desativar o som funciona.
 
 Gostou do Peridot? Me pague um café: https://ko-fi.com/K3B428Z3ZF
+
+Também feito por mim: Spinel, modo escuro para Google Docs, Sheets, Slides e qualquer outro site: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

@@ -13,11 +13,24 @@
   // Injected again into a tab that already has it (extension installed, reloaded or updated while
   // the tab was open): the first copy stays in charge, patching twice would apply the factor twice.
   const ONCE = Symbol.for("dial-3f8a1c-page");
-  if (window[ONCE]) return;
+  // Set by the copy that answers ASK_PLAY, so exactly one copy answers.
+  const PLAY = Symbol.for("dial-3f8a1c-play");
   // Copies from before this guard existed: their volume getter is recognisable.
   const before = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "volume");
-  if (before && before.get && String(before.get).includes("pageVol.has(this)")) return;
+  if (window[ONCE] || (before && before.get && String(before.get).includes("pageVol.has(this)"))) {
+    // An older copy is in charge and never answers ASK_PLAY: answer from the document's media
+    // elements (its getter returns the page's own volume). Web Audio isn't visible from here.
+    if (!window[PLAY]) {
+      Object.defineProperty(window, PLAY, { value: true });
+      window.addEventListener(ASK_PLAY, () => {
+        const on = [...document.querySelectorAll("audio,video")].some((el) => !el.paused && !el.ended && !el.muted && el.volume > 0);
+        window.dispatchEvent(new CustomEvent(SAY_PLAY, { detail: on }));
+      });
+    }
+    return;
+  }
   Object.defineProperty(window, ONCE, { value: true });
+  Object.defineProperty(window, PLAY, { value: true });
 
   // Hearing is roughly logarithmic: slider percent used directly as gain would put nearly all the
   // audible change below 20%. Raising it to this power spreads it out (50% = -15 dB, 20% = -35 dB).

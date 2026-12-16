@@ -32,17 +32,21 @@ IT STAYS OUT OF THE WAY
 PRIVATE
 - No account, no ads, no tracking, no network requests.
 - Nothing is saved to disk, and a tab's volume is forgotten when you close it.
+- Works in private (incognito) windows too, once you turn on "Allow in Incognito" for Peridot. Private tabs show with their name hidden until you click the eye.
 - Open source: https://github.com/WAS4BI/peridot
 
 Good to know: Peridot turns tabs down, it doesn't boost them past 100%. On Chrome's own pages and the Web Store, only mute works.
 
 Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
+Also from me: Spinel, dark mode for Google Docs, Sheets, Slides and every other website: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
 ## Screenshots (1280x800, in store/screenshots)
 
 1. The popup over a music site: the current tab at 72% and three other tabs playing sound.
 2. The list of other tabs playing sound, enlarged, with a caption.
 3. The current tab muted, enlarged, with a caption.
+4. A regular tab and a private (incognito) tab in the list, the private one with its name hidden and the eye to show it, with a caption.
 
 ## Promo art
 
@@ -52,7 +56,7 @@ Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 ## Package
 
-dist/peridot-0.2.2.zip, made by `cd tests && node pack.mjs` (only the extension files).
+dist/peridot-0.2.4.zip, made by `cd tests && node pack.mjs` (only the extension files).
 
 ## Single purpose (for the review form)
 

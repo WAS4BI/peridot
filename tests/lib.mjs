@@ -83,6 +83,21 @@ export async function launch({ viewport = { width: 900, height: 600 }, args = []
     return id;
   }
 
+  // Turns on "Allow in Incognito" for Peridot (and developer mode, without which Chrome disables an
+  // unpacked extension when it reloads). Chrome reloads the extension: call it before opening test
+  // tabs. Returns the new service worker.
+  async function allowIncognito() {
+    const page = await ctx.newPage();
+    await page.goto("chrome://extensions/");
+    const next = ctx.waitForEvent("serviceworker", { predicate: (w) => w.url().includes(extId), timeout: 15000 });
+    await page.evaluate((id) => new Promise((r) =>
+      chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true }, () =>
+        chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, incognitoAccess: true }, r))), extId);
+    sw = await next;
+    await page.close();
+    return sw;
+  }
+
   // Windows only: stop at once if this browser ever opens a real audio output session.
   async function assertSilent(when) {
     if (process.platform !== "win32") return;
@@ -96,5 +111,5 @@ export async function launch({ viewport = { width: 900, height: 600 }, args = []
       process.exit(2);
     }
   }
-  return { ctx, sw, extId, profile, assertSilent, loadExtension };
+  return { ctx, sw, extId, profile, assertSilent, loadExtension, allowIncognito };
 }

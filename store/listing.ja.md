@@ -30,8 +30,11 @@ Peridot は、Chrome のタブ一つひとつに専用の音量コントロー�
 プライバシー
 - アカウント不要、広告なし、トラッキングなし、ネットワーク通信なし。
 - ディスクには何も保存されず、タブを閉じるとそのタブの音量設定は消えます。
+- Peridot の「シークレット モードでの実行を許可する」をオンにすると、シークレット ウィンドウでも使えます。シークレット タブは目のアイコンをクリックするまで名前が隠れています。
 - オープンソース: https://github.com/WAS4BI/peridot
 
 ご注意: Peridot はタブの音量を下げるもので、100% より大きくはできません。Chrome 自体のページと Chrome ウェブストアでは、ミュートのみ使えます。
 
 Peridot を気に入っていただけたら、コーヒーをおごってください: https://ko-fi.com/K3B428Z3ZF
+
+同じ開発者の拡張機能: Spinel。Google ドキュメント、スプレッドシート、スライド、その他すべてのウェブサイトをダークモードに: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

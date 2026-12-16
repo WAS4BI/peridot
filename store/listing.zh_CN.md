@@ -30,8 +30,11 @@ Peridot 为每个 Chrome 标签页提供独立的音量控制。调低声音太�
 注重隐私
 - 无需账号，没有广告，没有跟踪，没有网络请求。
 - 不会向磁盘保存任何内容，关闭标签页后其音量设置即被清除。
+- 为 Peridot 开启“在无痕模式下启用”后，在无痕窗口中也能使用。无痕标签页的名称默认隐藏，点击眼睛图标即可显示。
 - 开源：https://github.com/WAS4BI/peridot
 
 注意：Peridot 只能调低标签页的音量，不能将其提高到 100% 以上。在 Chrome 自身的页面和 Chrome 网上应用店中，只能使用静音。
 
 喜欢 Peridot？请我喝杯咖啡：https://ko-fi.com/K3B428Z3ZF
+
+同一开发者的另一款扩展：Spinel，为 Google 文档、表格、幻灯片及其他所有网站开启深色模式：https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo

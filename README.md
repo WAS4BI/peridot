@@ -28,6 +28,8 @@ The popup shows:
 - **Other tabs playing sound**, in every window, each with its own bar, mute and reset (only
   shown while another tab plays sound).
   Click a tab's name to jump to it. The list updates while the popup is open.
+- **Private (incognito) tabs** too, once you turn on **Allow in Incognito** in Peridot's details
+  page. A private tab shows with its name hidden until you click the eye next to it.
 
 A tab keeps its volume when you reload it or go to another page in it. Volumes are forgotten
 when the tab closes or Chrome restarts.
