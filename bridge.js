@@ -34,10 +34,22 @@
       })
       .catch(() => {});
 
+  // Whether page.js in this frame says it is playing (false if it doesn't answer).
+  const playing = () => {
+    let p = false;
+    const on = (e) => (p = e.detail === true);
+    window.addEventListener("dial-3f8a1c-say-play", on);
+    window.dispatchEvent(new Event("dial-3f8a1c-ask-play"));
+    window.removeEventListener("dial-3f8a1c-say-play", on);
+    return p;
+  };
+
   chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (!msg) return;
     if (msg.type === "dial-vol") post(msg.vol);
     if (msg.type === "dial-ping") reply(true);
+    // Sent to every frame: only a playing one answers, so any playing frame (an embed too) wins.
+    if (msg.type === "dial-playing" && playing()) reply(true);
   });
   // Back/forward cache: messages sent while the page was stored were missed.
   window.addEventListener("pageshow", (e) => e.persisted && ask());
