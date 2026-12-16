@@ -7,6 +7,8 @@
   const EV = "dial-3f8a1c-vol";
   const ASK = "dial-3f8a1c-ask"; // bridge.js asks for the current slider percent
   const SAY = "dial-3f8a1c-say"; // page.js answers on this one
+  const ASK_PLAY = "dial-3f8a1c-ask-play"; // bridge.js asks whether this frame is playing
+  const SAY_PLAY = "dial-3f8a1c-say-play";
 
   // Injected again into a tab that already has it (extension installed, reloaded or updated while
   // the tab was open): the first copy stays in charge, patching twice would apply the factor twice.
@@ -152,4 +154,28 @@
     setFactor((p / 100) ** CURVE);
   });
   window.addEventListener(ASK, () => window.dispatchEvent(new CustomEvent(SAY, { detail: percent })));
+
+  // Is this frame making sound before Peridot's factor? Chrome's "audible" follows the output, so a
+  // tab turned down to 3% or 0% stops counting as audible while it still plays.
+  // Media: playing and not silenced by the page itself. Web Audio has no paused state (many sites
+  // keep an idle context running), so a running context only counts once Peridot has turned it down.
+  function playing() {
+    const els = new Set(document.querySelectorAll("audio,video"));
+    for (const ref of known) {
+      const el = ref.deref();
+      if (el) els.add(el);
+    }
+    for (const el of els) {
+      const vol = pageVol.has(el) ? pageVol.get(el) : desc.get.call(el);
+      if (!el.paused && !el.ended && !el.muted && vol > 0) return true;
+    }
+    if (factor < 1) {
+      for (const ref of gainRefs) {
+        const g = ref.deref();
+        if (g && g.context.state === "running") return true;
+      }
+    }
+    return false;
+  }
+  window.addEventListener(ASK_PLAY, () => window.dispatchEvent(new CustomEvent(SAY_PLAY, { detail: playing() })));
 })();

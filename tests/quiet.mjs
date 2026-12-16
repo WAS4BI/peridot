@@ -116,8 +116,9 @@ console.log("[after, en]");
   check(m2.hint === "Not playing right now" && m2.black && !m2.muted, `unmuted again: line and black bar (${JSON.stringify(m2)})`);
 
   // Live: start the sound with the popup open and the hint goes away.
+  // Cleared before the sound starts: the popup can repaint before play() sees "audible".
+  await s.runs(); // drop the mute flips above
   check(await s.play(), "current tab starts playing");
-  s.runs(); // drop the mute flips above
   await s.popup.waitForFunction(() => document.querySelector("#curQuiet").classList.contains("off"), null, { timeout: 5000 }).catch(() => {});
   await s.popup.waitForTimeout(400);
   const v2 = await s.view();
@@ -137,8 +138,8 @@ console.log("[after, en]");
   await s.popup.click("#curMute");
 
   // Stops again: the hint comes back.
+  await s.runs();
   check((await s.stop()) === false, "current tab stops playing");
-  s.runs();
   await s.popup.waitForFunction(() => !document.querySelector("#curQuiet").classList.contains("off"), null, { timeout: 5000 }).catch(() => {});
   await s.popup.mouse.move(0, 0);
   await s.popup.waitForTimeout(400);

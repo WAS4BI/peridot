@@ -125,9 +125,11 @@ window.peridotHost = {
       tabs: {
         query: async (q = {}) => Object.values(tabs).filter((t) => !q.active || t.active).map(copy),
         get: async (id) => copy(tabs[id]),
-        // The page answers only where Peridot can work (not on Chrome pages).
-        sendMessage: async (id) => {
+        // The page answers only where Peridot can work (not on Chrome pages). "Are you playing?" is
+        // answered only by a playing page (here: the tab's audible toggle), like bridge.js.
+        sendMessage: async (id, msg) => {
           if (!/^https?:/.test(tabs[id].url)) throw new Error("Could not establish connection.");
+          if (msg && msg.type === "dial-playing") return tabs[id].audible ? true : undefined;
           return true;
         },
         update: async (id, props) => {

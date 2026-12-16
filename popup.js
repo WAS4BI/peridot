@@ -32,6 +32,10 @@
   const reachable = new Map(); // id -> { url, ok }
   const shown = new Set(); // other tabs listed during this popup session
   const rows = new Map(); // id -> controls
+  // Chrome's "audible" follows the output, so a tab Peridot turned far down (3%, 0%) stops counting
+  // while it still plays. Those tabs are asked instead: id -> the page says it plays.
+  let playing = new Map();
+  const sounding = (tab) => tab.audible || playing.get(tab.id) === true;
 
   function hostOf(url) {
     try {
@@ -141,7 +145,7 @@
       input.disabled = Boolean(why);
       // Current tab making no sound: the line under the name says so, muted or not (a muted tab
       // that still plays stays audible). The bar shows the volume: Muted, or black/green when silent.
-      const still = Boolean(quiet) && !why && !tab.audible;
+      const still = Boolean(quiet) && !why && !sounding(tab);
       const silent = still && !muted;
       bar.classList.toggle("silent", silent);
       // Toggled, never rebuilt, so the line can fade and fold away (see .quiet in popup.css).
@@ -223,7 +227,10 @@
     const all = await chrome.tabs.query({});
     tabs.clear();
     for (const t of all) tabs.set(t.id, t);
-    const others = all.filter((t) => t.id !== curId && (t.audible || shown.has(t.id)));
+    const asked = all.filter((t) => !t.audible && !t.discarded && volOf(t.id) < 100);
+    const says = (id) => chrome.tabs.sendMessage(id, { type: "dial-playing" }).then((r) => r === true, () => false);
+    playing = new Map(await Promise.all(asked.map(async (t) => [t.id, await says(t.id)])));
+    const others = all.filter((t) => t.id !== curId && (sounding(t) || shown.has(t.id)));
     await Promise.all([curId, ...others.map((t) => t.id)].filter((id) => tabs.has(id)).map((id) => ping(tabs.get(id))));
 
     paintCur();
