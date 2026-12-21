@@ -10,7 +10,7 @@ The rest of this section is shared by every language.
 - **Privacy policy:** none needed (no data collected; the manifest says `data_collection_permissions: none`), or PRIVACY.md's text
 - **Package:** dist/peridot-0.2.4-firefox.zip, made by `cd tests && node pack.mjs`
 - **Firefox:** 128 or later (desktop only, Android not targeted)
-- **Screenshots:** the store/screenshots set shows Chrome's window and "incognito" wording: retake in Firefox before using them here
+- **Screenshots:** the English store/screenshots set (it shows no browser window), with captions in all 8 languages. **Icon:** store/icon-store-128.png, uploaded by hand (AMO doesn't take it from the package)
 - **Sister add-on link:** Spinel on AMO: https://addons.mozilla.org/firefox/addon/spinel-dark-mode/
 - **AMO slug (30 chars max):** peridot-volume-control (22), so the page is https://addons.mozilla.org/firefox/addon/peridot-volume-control/
 - **Chrome link:** each description ends with the Chrome Web Store link
