@@ -38,3 +38,5 @@ Bom saber: o Peridot abaixa o volume das guias, mas não o aumenta acima de 100%
 Gostou do Peridot? Me pague um café: https://ko-fi.com/K3B428Z3ZF
 
 Também feito por mim: Spinel, modo escuro para Google Docs, Sheets, Slides e qualquer outro site: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+Também disponível para Firefox: https://addons.mozilla.org/firefox/addon/peridot-volume-control/

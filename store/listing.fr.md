@@ -38,3 +38,5 @@ Bon à savoir : Peridot baisse le volume des onglets, il ne l’augmente pas au
 Vous aimez Peridot ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF
 
 Du même développeur : Spinel, le mode sombre pour Google Docs, Sheets, Slides et tous les autres sites : https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+Également disponible pour Firefox : https://addons.mozilla.org/firefox/addon/peridot-volume-control/

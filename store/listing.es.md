@@ -38,3 +38,5 @@ Ten en cuenta: Peridot baja el volumen de las pestañas, no lo sube por encima d
 ¿Te gusta Peridot? Invítame a un café: https://ko-fi.com/K3B428Z3ZF
 
 También mío: Spinel, modo oscuro para Google Docs, Sheets, Slides y cualquier otra web: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+También disponible para Firefox: https://addons.mozilla.org/firefox/addon/peridot-volume-control/

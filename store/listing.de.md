@@ -38,3 +38,5 @@ Gut zu wissen: Peridot macht Tabs leiser, aber nicht lauter als 100 %. Auf Chrom
 Gefällt Ihnen Peridot? Spendieren Sie mir einen Kaffee: https://ko-fi.com/K3B428Z3ZF
 
 Ebenfalls von mir: Spinel, Dark Mode für Google Docs, Tabellen, Präsentationen und jede andere Website: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+Auch für Firefox erhältlich: https://addons.mozilla.org/firefox/addon/peridot-volume-control/

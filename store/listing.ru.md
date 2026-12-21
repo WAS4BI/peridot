@@ -38,3 +38,5 @@ Peridot даёт каждой вкладке Chrome свой регулятор 
 Нравится Peridot? Угостите меня кофе: https://ko-fi.com/K3B428Z3ZF
 
 Ещё от меня: Spinel, тёмная тема для Google Документов, Таблиц, Презентаций и всех других сайтов: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+Также доступно для Firefox: https://addons.mozilla.org/firefox/addon/peridot-volume-control/

@@ -38,3 +38,5 @@ Peridot 为每个 Chrome 标签页提供独立的音量控制。调低声音太�
 喜欢 Peridot？请我喝杯咖啡：https://ko-fi.com/K3B428Z3ZF
 
 同一开发者的另一款扩展：Spinel，为 Google 文档、表格、幻灯片及其他所有网站开启深色模式：https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+也有 Firefox 版：https://addons.mozilla.org/firefox/addon/peridot-volume-control/

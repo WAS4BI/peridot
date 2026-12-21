@@ -41,6 +41,8 @@ Like Peridot? Buy me a coffee: https://ko-fi.com/K3B428Z3ZF
 
 Also from me: Spinel, dark mode for Google Docs, Sheets, Slides and every other website: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
 
+Also available for Firefox: https://addons.mozilla.org/firefox/addon/peridot-volume-control/
+
 ## Screenshots (1280x800, in store/screenshots)
 
 1. The popup over a music site: the current tab at 72% and three other tabs playing sound.

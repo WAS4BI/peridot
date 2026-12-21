@@ -38,3 +38,5 @@ Peridot は、Chrome のタブ一つひとつに専用の音量コントロー�
 Peridot を気に入っていただけたら、コーヒーをおごってください: https://ko-fi.com/K3B428Z3ZF
 
 同じ開発者の拡張機能: Spinel。Google ドキュメント、スプレッドシート、スライド、その他すべてのウェブサイトをダークモードに: https://chromewebstore.google.com/detail/spinel-dark-mode-for-goog/phohgcgapnggmiffjfilmnokhmgepljo
+
+Firefox 版もあります: https://addons.mozilla.org/firefox/addon/peridot-volume-control/
