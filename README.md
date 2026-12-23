@@ -24,12 +24,18 @@ reloaded or updated (and the popup does it for any tab it finds without one).
 
 The popup shows:
 
-- **Current tab**: a volume bar from 0 to 100%, a **Mute** button and a **Reset to 100%** button.
+- **Current tab**: a volume bar from 0 to 100% (200% with extra volume), a **Mute** button and a
+  **Reset to 100%** button.
 - **Other tabs playing sound**, in every window, each with its own bar, mute and reset (only
   shown while another tab plays sound).
   Click a tab's name to jump to it. The list updates while the popup is open.
 - **Private (incognito) tabs** too, once you turn on **Allow in Incognito** in Peridot's details
   page. A private tab shows with its name hidden until you click the eye next to it.
+
+The gear at the top opens the settings page. **Extra volume** there lets the bars go up to 200%;
+past 100% a bar turns orange. A site that can't go louder than 100% says so under its bar and stays
+at 100%: calls (Meet and other WebRTC), protected (DRM) music and video, and audio files loaded
+from another site without CORS. Turning extra volume off puts tabs above 100% back to 100%.
 
 A tab keeps its volume when you reload it or go to another page in it. Volumes are forgotten
 when the tab closes or Chrome restarts.
@@ -44,6 +50,14 @@ URLs" in Peridot's details page.
   page's audio and video elements by the tab's volume, while the page still reads back its own
   value, so a site's own volume slider keeps working.
 - Web Audio (games, some players) goes through an extra gain node in front of the speakers.
+- Past 100%, an audio or video element can't play louder than its own maximum, so Peridot plays it
+  from a capture of the element (`captureStream`) through its own gain, with the element itself at
+  volume 0. It only switches once it has measured sound on that capture, and switches back at once
+  when the element loads another source, the capture stops carrying sound, the page captures the
+  element itself, or the bar goes back to 100% or less. Sources whose capture stays silent (other
+  sites' files without CORS, DRM) and calls (a MediaStream, whose tracks a capture can end) are
+  left at 100%, untouched. Elements the page plays through its own Web Audio graph are boosted by
+  the gain node above instead.
 - Mute uses Chrome's own tab mute, so it works on any tab.
 - No tab capture, so there's no "this tab is being shared" indicator and other tabs work without
   visiting them.
@@ -51,7 +65,8 @@ URLs" in Peridot's details page.
 ## Permissions
 
 - `tabs`: list the other tabs that are playing sound, with their titles and icons.
-- `storage`: remember each tab's volume while the tab is open (session storage, never on disk).
+- `storage`: remember each tab's volume while the tab is open (session storage, never on disk),
+  and whether extra volume is on (the only setting kept on disk).
 - `favicon`: show each tab's site icon, read from Chrome's own cache so the popup doesn't contact
   any site.
 - Content script on all sites: needed to change the volume of any page you visit.
@@ -83,6 +98,8 @@ node shots.mjs            # the checks, plus popup screenshots in test-shots/ (i
 node reinject.mjs         # tabs open before install, reload or turning Peridot on work without a reload
 node i18n.mjs             # every locale: keys, Web Store lengths, popup per language (test-shots/i18n-<code>.png)
 node pack.mjs             # dist/peridot-<version>.zip for the Web Store, dist/peridot-<version>-firefox.zip for AMO
+node boost.mjs            # extra volume: real output past 100% per kind of source, and the ones kept at 100%
+node extra-shots.mjs      # popup past 100% and the settings page in en, es, ja (test-shots/extra-*.png)
 node firefox.mjs          # the Firefox build (after pack.mjs) in a headless, silent Firefox with a throwaway profile
 ```
 
@@ -95,6 +112,20 @@ the build with `npx web-ext lint --source-dir ../dist/firefox`.
 `HEADED=1 node shots.mjs` shows the browser.
 
 ## Known gaps
+
+- Past 100% (extra volume):
+  - A boost starts up to about 1.5 s after the bar passes 100% (the time to hear sound on the
+    capture); a source that is silent at that moment is tried again a few seconds later.
+  - After a second or more of digital silence while boosted, the watchdog hands the element back to
+    its own output, so the next couple of seconds play at 100% before the boost returns (a dip after
+    silent gaps in podcasts or quiet classical music). Never silent.
+  - The capture path adds about 20 to 50 ms of audio delay (measured in headless Chromium: 0.06 to
+    0.10 s output lag at 100%, 0.11 to 0.13 s boosted, no drift over 105 s). Picture and sound
+    looked in sync, but this isn't checked on real devices or Bluetooth.
+  - `element.setSinkId()` (a site sending sound to another output device) is ignored while
+    boosted: the boosted sound goes to the default output.
+  - While boosted, Peridot's capture silences captures other extensions made of the same element
+    (in Chrome the newest capture of an element wins).
 
 - In a tab that was already open when Peridot was installed, a detached `new Audio()` or a Web
   Audio graph that was already playing is only caught when it starts again.

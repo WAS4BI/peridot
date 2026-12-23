@@ -110,5 +110,37 @@
   "site": {
     "message": "Site",
     "description": "Screen-reader label of a tab's icon; its site is read as the description (the bubble shown on hover and focus)."
+  },
+  "settings": {
+    "message": "Settings",
+    "description": "Tooltip and label of the gear button in the popup header that opens the settings page."
+  },
+  "optionsTitle": {
+    "message": "Peridot settings",
+    "description": "Title and heading of the settings page."
+  },
+  "extraVolume": {
+    "message": "Extra volume",
+    "description": "Name of the setting that lets sliders go past 100%."
+  },
+  "extraVolumeHint": {
+    "message": "Sliders go up to 200%. Past 100% the bar turns orange. Some sites can't go above 100%, mostly calls and protected music.",
+    "description": "Explanation under the Extra volume setting."
+  },
+  "reasonCapped": {
+    "message": "This site can't go above 100%.",
+    "description": "Under a tab's bar set past 100% when that site can't go louder than 100% (calls, protected music, files from other sites)."
+  },
+  "reasonClick": {
+    "message": "Click the page once to go above 100%.",
+    "description": "Under a tab's bar set past 100% while the browser waits for the user to interact with the page before Peridot can make it louder."
+  },
+  "like": {
+    "message": "Like Peridot?",
+    "description": "Text next to the Ko-fi button on the settings page."
+  },
+  "kofi": {
+    "message": "Support me on Ko-fi",
+    "description": "Label of the Ko-fi tip button on the settings page."
   }
 }

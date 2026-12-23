@@ -82,5 +82,29 @@
   },
   "site": {
     "message": "Sitio"
+  },
+  "settings": {
+    "message": "Ajustes"
+  },
+  "optionsTitle": {
+    "message": "Ajustes de Peridot"
+  },
+  "extraVolume": {
+    "message": "Volumen extra"
+  },
+  "extraVolumeHint": {
+    "message": "Los controles llegan hasta 200 %. Por encima de 100 % la barra se vuelve naranja. Algunos sitios no pueden pasar de 100 %, sobre todo llamadas y música protegida."
+  },
+  "reasonCapped": {
+    "message": "Este sitio no puede pasar de 100 %."
+  },
+  "reasonClick": {
+    "message": "Haz clic una vez en la página para pasar de 100 %."
+  },
+  "like": {
+    "message": "¿Te gusta Peridot?"
+  },
+  "kofi": {
+    "message": "Apóyame en Ko-fi"
   }
 }

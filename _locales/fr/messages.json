@@ -82,5 +82,29 @@
   },
   "site": {
     "message": "Site"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "optionsTitle": {
+    "message": "Paramètres de Peridot"
+  },
+  "extraVolume": {
+    "message": "Volume supplémentaire"
+  },
+  "extraVolumeHint": {
+    "message": "Les curseurs vont jusqu’à 200 %. Au-delà de 100 %, la barre devient orange. Certains sites ne peuvent pas dépasser 100 %, surtout les appels et la musique protégée."
+  },
+  "reasonCapped": {
+    "message": "Ce site ne peut pas dépasser 100 %."
+  },
+  "reasonClick": {
+    "message": "Cliquez une fois sur la page pour dépasser 100 %."
+  },
+  "like": {
+    "message": "Vous aimez Peridot ?"
+  },
+  "kofi": {
+    "message": "Soutenez-moi sur Ko-fi"
   }
 }

@@ -22,7 +22,7 @@ function toneWav(seconds = 4, rate = 44100, amp = 0.5) {
   return b;
 }
 
-// Serves tests/pages plus /tone.wav. Returns the port.
+// Serves tests/pages plus /tone.wav (?cors=1 adds a CORS header) and /redirect.wav. Returns the port.
 export async function startServer() {
   const tone = toneWav();
   const types = { ".html": "text/html", ".js": "text/javascript" };
@@ -30,7 +30,14 @@ export async function startServer() {
     const p = new URL(req.url, "http://x").pathname;
     if (p === "/tone.wav") {
       res.setHeader("content-type", "audio/wav");
+      if (req.url.includes("cors=1")) res.setHeader("access-control-allow-origin", "*");
       return res.end(tone);
+    }
+    // Same-origin address that redirects to the other test origin (localhost), without CORS.
+    if (p === "/redirect.wav") {
+      res.statusCode = 302;
+      res.setHeader("location", `http://localhost:${server.address().port}/tone.wav`);
+      return res.end();
     }
     try {
       const file = path.join(here, "pages", path.basename(p));

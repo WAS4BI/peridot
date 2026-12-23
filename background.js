@@ -1,4 +1,4 @@
-// Keeps each tab's volume (0-100) in chrome.storage.session, keyed by tab id.
+// Keeps each tab's volume (0-100, up to 200 with extra volume) in chrome.storage.session, keyed by tab id.
 const key = (id) => "t" + id;
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
@@ -6,13 +6,17 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   const k = key(sender.tab.id);
   if (msg.type === "dial-get") {
     // No value: the page keeps what it has (100% on a fresh page).
-    chrome.storage.session.get(k).then((r) => reply({ vol: r[k] }));
+    // Past 100% only while extra volume is on (a value left from before it was turned off goes to 100%).
+    Promise.all([chrome.storage.session.get(k), chrome.storage.local.get("extra")]).then(([r, l]) => {
+      const vol = r[k] > 100 && l.extra !== true ? 100 : r[k];
+      reply({ vol });
+    });
     return true;
   }
   // A page that kept its volume through an extension reload or update reports it back.
-  if (msg.type === "dial-set" && msg.vol >= 0 && msg.vol <= 100) {
-    chrome.storage.session.get(k).then((r) => {
-      if (r[k] === undefined) chrome.storage.session.set({ [k]: msg.vol });
+  if (msg.type === "dial-set" && msg.vol >= 0 && msg.vol <= 200) {
+    Promise.all([chrome.storage.session.get(k), chrome.storage.local.get("extra")]).then(([r, l]) => {
+      if (r[k] === undefined) chrome.storage.session.set({ [k]: msg.vol > 100 && l.extra !== true ? 100 : msg.vol });
     });
   }
 });

@@ -392,6 +392,48 @@ if (privTab) {
   check(got && near(got[0].vol, want), `private tab at 40% from a regular tab's popup: element volume ${got && got[0].vol.toFixed(4)} (want ${want.toFixed(4)})`);
 }
 
+// ---- extra volume: past 100% ----
+// Firefox has no tab capture here, so this checks what the probe sees: a boosted element's own
+// volume goes to 0 (its sound plays from Peridot's capture, which page.js only switches to once it
+// measured sound on it), one Peridot can't boost keeps the page's volume (100%, never less), and the
+// popup says so. boost.mjs measures the real output in Chromium.
+console.log("[extra volume]");
+{
+  await popup(blankTab.id);
+  await inPopup(`chrome.storage.local.set({ extra: true })`);
+  for (const [kind, boosted] of [["same", true], ["video", true], ["cross", false], ["redirect", false], ["webrtc", false]]) {
+    const url = `${A}/boost.html?kind=${kind}&nometer=1`;
+    const h = await open(url);
+    await driver.findElement(By.css("#start")).click();
+    await driver.wait(async () => driver.executeScript("return window.started === true"), 5000);
+    const tab = await tabOf(url);
+    await popup(tab.id);
+    await slide(150);
+    await sleep(2500);
+    const st = await state();
+    const got = await probe(h);
+    const max = await inPopup(`return document.querySelector("#curBar input").max`);
+    if (boosted) {
+      check(got && got[0].vol === 0 && !got[0].paused, `${kind} at 150%: plays from Peridot's capture (element volume ${got && got[0].vol})`);
+      check(st.reason === null, `${kind} at 150%: no cap note`);
+    } else {
+      check(got && near(got[0].vol, 0.2) && !got[0].paused, `${kind} at 150%: stays at 100% (element volume ${got && got[0].vol})`);
+      check(st.reason && st.reason.includes("100"), `${kind} at 150%: popup says it can't go past 100% (${st.reason})`);
+    }
+    check(max === "200" && st.val === "150%", `${kind}: slider goes to 200, shows ${st.val}`);
+    await slide(50);
+    await sleep(600);
+    const half = await probe(h);
+    check(half && near(half[0].vol, 0.2 * 0.5 ** 2.5), `${kind} back at 50%: element volume ${half && half[0].vol.toFixed(4)}`);
+    await driver.switchTo().window(h);
+    await driver.close();
+    handles.delete(url);
+    await driver.switchTo().window(popupHandle);
+  }
+  await popup(blankTab.id);
+  await inPopup(`chrome.storage.local.set({ extra: false })`);
+}
+
 console.log("[popup layout]");
 await popup(blankTab.id);
 await driver.manage().window().setRect({ width: 600, height: 900 });

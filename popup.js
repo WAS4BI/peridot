@@ -37,6 +37,11 @@
   ]);
 
   const vols = await chrome.storage.session.get(null);
+  // Extra volume (settings page): sliders go up to 200% instead of 100%.
+  let extra = (await chrome.storage.local.get("extra")).extra === true;
+  const maxVol = () => (extra ? 200 : 100);
+  // Tabs that can't go past 100% right now, as their page says: id -> "capped" or "click".
+  const caps = new Map();
   const volOf = (id) => vols[key(id)] ?? 100;
   const tabs = new Map(); // id -> chrome tab
   const reachable = new Map(); // id -> { url, ok }
@@ -224,10 +229,15 @@
       bar.classList.toggle("silent", silent);
       // Toggled, never rebuilt, so the line can fade and fold away (see .quiet in popup.css).
       if (quiet) quiet.classList.toggle("off", !still);
-      bar.style.setProperty("--p", (muted ? 0 : vol) + "%");
-      // Colors come from the accent variables in popup.css (green, or the private accent on .priv).
-      bar.style.setProperty("--fill", muted ? "#3a3d44" : silent ? "var(--acc-dim)" : "var(--acc)");
-      bar.style.setProperty("--ink", muted ? "#e8e8ea" : silent ? "var(--acc)" : "var(--acc-ink)");
+      const max = maxVol();
+      input.max = String(max);
+      bar.classList.toggle("x", max > 100);
+      bar.style.setProperty("--p", (muted ? 0 : (Math.min(vol, max) / max) * 100) + "%");
+      // Colors come from the accent variables in popup.css (green, or the private accent on .priv),
+      // orange past 100%.
+      const acc = vol > 100 ? "boost" : "acc";
+      bar.style.setProperty("--fill", muted ? "#3a3d44" : silent ? `var(--${acc}-dim)` : `var(--${acc})`);
+      bar.style.setProperty("--ink", muted ? "#e8e8ea" : silent ? `var(--${acc})` : `var(--${acc}-ink)`);
       if (!dragging) input.value = String(vol);
       const label = muted ? t("muted") : t("percent", vol);
       for (const v of vals) v.textContent = label;
@@ -235,8 +245,11 @@
       mute.setAttribute("aria-pressed", String(muted));
       mute.title = muted ? t("unmute") : t("mute");
       lbl.textContent = mute.title;
-      reason.hidden = !why;
-      reason.textContent = why || "";
+      // A site that can't go past 100% says so under its bar, which stays usable.
+      const cap = !why && vol > 100 && caps.get(id);
+      const note = why || (cap === "click" ? t("reasonClick") : cap === "capped" ? t("reasonCapped") : "");
+      reason.hidden = !note;
+      reason.textContent = note;
       // Private tab: its name and icon stay out of the page until the eye is clicked.
       const hidden = Boolean(tab.incognito) && !revealed.has(id);
       for (const el of priv) el.classList.toggle("priv", Boolean(tab.incognito));
@@ -320,6 +333,24 @@
     eye: $("curEye"),
   });
 
+  // Asks every tab set past 100% whether it really goes there (any frame that can't answers).
+  async function checkBoost() {
+    const ids = [curId, ...rows.keys()].filter((id) => tabs.has(id) && volOf(id) > 100);
+    for (const id of caps.keys()) if (!ids.includes(id)) caps.delete(id);
+    const said = await Promise.all(ids.map((id) => chrome.tabs.sendMessage(id, { type: "dial-boost" }).catch(() => null)));
+    let changed = false;
+    ids.forEach((id, i) => {
+      const v = said[i] === "click" || said[i] === "capped" ? said[i] : null;
+      if ((caps.get(id) || null) !== v) changed = true;
+      if (v) caps.set(id, v);
+      else caps.delete(id);
+    });
+    if (changed) {
+      paintCur();
+      for (const row of rows.values()) row.paint();
+    }
+  }
+
   async function refresh() {
     const all = await chrome.tabs.query({});
     tabs.clear();
@@ -347,6 +378,7 @@
       row.paint();
     });
     $("others").hidden = others.length === 0;
+    checkBoost();
   }
 
   let timer = 0;
@@ -374,6 +406,20 @@
     if (added) soon();
   });
   chrome.tabs.onReplaced.addListener(soon);
+
+  // Extra volume turned on or off on the settings page while the popup is open.
+  chrome.storage.local.onChanged.addListener((changes) => {
+    if (!changes.extra) return;
+    extra = changes.extra.newValue === true;
+    soon();
+  });
+  $("settings").addEventListener("click", (e) => {
+    e.preventDefault();
+    chrome.runtime.openOptionsPage();
+    window.close();
+  });
+  // Going past 100% takes a moment to check on the page (and can change when it plays something else).
+  setInterval(checkBoost, 1000);
 
   // No animation for the first paint.
   document.body.classList.add("init");

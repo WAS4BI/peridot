@@ -82,5 +82,29 @@
   },
   "site": {
     "message": "网站"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "optionsTitle": {
+    "message": "Peridot 设置"
+  },
+  "extraVolume": {
+    "message": "额外音量"
+  },
+  "extraVolumeHint": {
+    "message": "滑块最高可到 200%。超过 100% 时，音量条会变成橙色。部分网站无法超过 100%，主要是通话和受保护的音乐。"
+  },
+  "reasonCapped": {
+    "message": "此网站无法超过 100%。"
+  },
+  "reasonClick": {
+    "message": "点击一次页面即可超过 100%。"
+  },
+  "like": {
+    "message": "喜欢 Peridot？"
+  },
+  "kofi": {
+    "message": "在 Ko-fi 上支持我"
   }
 }

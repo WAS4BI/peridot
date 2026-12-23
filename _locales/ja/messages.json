@@ -82,5 +82,29 @@
   },
   "site": {
     "message": "サイト"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "optionsTitle": {
+    "message": "Peridot の設定"
+  },
+  "extraVolume": {
+    "message": "音量ブースト"
+  },
+  "extraVolumeHint": {
+    "message": "スライダーを 200% まで上げられます。100% を超えるとバーがオレンジ色になります。通話や保護された音楽など、100% を超えられないサイトもあります。"
+  },
+  "reasonCapped": {
+    "message": "このサイトは 100% を超えられません。"
+  },
+  "reasonClick": {
+    "message": "100% を超えるには、ページを一度クリックしてください。"
+  },
+  "like": {
+    "message": "Peridot を気に入りましたか？"
+  },
+  "kofi": {
+    "message": "Ko-fi で応援する"
   }
 }

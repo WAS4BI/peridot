@@ -102,6 +102,7 @@ window.peridotHost = {
       },
       extension: { isAllowedFileSchemeAccess: async () => false },
       runtime: {
+        openOptionsPage: async () => {},
         getURL: (p) => {
           const u = new URL(p, "https://x").searchParams.get("pageUrl");
           const t = Object.values(tabs).find((t) => t.url === u);
@@ -109,6 +110,8 @@ window.peridotHost = {
         },
       },
       storage: {
+        // Settings (extra volume): off, like a fresh install.
+        local: { get: async () => ({}), set: async () => {}, onChanged: ev(null) },
         session: {
           get: async () => ({ ...store }),
           set: async (o) => {

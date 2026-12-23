@@ -11,6 +11,7 @@ const manifest = JSON.parse(readFileSync(path.join(root, "manifest.json"), "utf8
 const { version } = manifest;
 const files = [
   "manifest.json", "background.js", "bridge.js", "page.js", "popup.html", "popup.css", "popup.js",
+  "options.html", "options.css", "options.js", "icons/kofi-cup.svg",
   "icons/icon16.png", "icons/icon32.png", "icons/icon48.png", "icons/icon128.png",
   "_locales",
 ];

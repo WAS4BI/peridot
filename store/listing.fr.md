@@ -12,7 +12,7 @@ Réglez le volume de chaque onglet Chrome. Baissez-en un, coupez le son d’un a
 Peridot donne à chaque onglet Chrome son propre réglage du volume. Baissez le son de celui qui est trop fort, coupez le son de celui qui dérange et laissez les autres tranquilles.
 
 L’ONGLET OÙ VOUS ÊTES
-- Une grande barre, de 0 à 100 %.
+- Une grande barre, de 0 à 100 %, ou jusqu’à 200 % avec le volume supplémentaire.
 - Coupez le son en un clic. Réactivez-le et le volume revient là où il était.
 - Rétablissez 100 % en un clic.
 
@@ -27,13 +27,17 @@ IL SE FAIT OUBLIER
 - Un onglet garde son volume quand vous l’actualisez ou naviguez dedans.
 - Fonctionne avec les lecteurs de musique et de vidéo, le son des cadres intégrés et les jeux dans le navigateur.
 
+PARAMÈTRES (la roue dentée de la fenêtre)
+- Volume supplémentaire : les barres vont jusqu’à 200 % et deviennent orange au-delà de 100 %. Certains sites restent à 100 %, surtout les appels et la musique protégée, et la fenêtre l’indique.
+- Un bouton Ko-fi, si vous souhaitez soutenir Peridot.
+
 CONFIDENTIALITÉ
 - Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
-- Rien n’est enregistré sur le disque, et le volume d’un onglet est oublié quand vous le fermez.
+- Rien n’est enregistré sur le disque à part vos paramètres, et le volume d’un onglet est oublié quand vous le fermez.
 - Fonctionne aussi dans les fenêtres privées (navigation privée) une fois « Autoriser en mode navigation privée » activé pour Peridot. Les onglets privés s’affichent avec leur nom masqué jusqu’à ce que vous cliquiez sur l’œil.
 - Code source : https://github.com/WAS4BI/peridot
 
-Bon à savoir : Peridot baisse le volume des onglets, il ne l’augmente pas au-delà de 100 %. Sur les pages de Chrome et sur le Chrome Web Store, seule la coupure du son fonctionne.
+Bon à savoir : sur les pages de Chrome et sur le Chrome Web Store, seule la coupure du son fonctionne.
 
 Vous aimez Peridot ? Offrez-moi un café : https://ko-fi.com/K3B428Z3ZF
 

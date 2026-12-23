@@ -82,5 +82,29 @@
   },
   "site": {
     "message": "Website"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "optionsTitle": {
+    "message": "Peridot-Einstellungen"
+  },
+  "extraVolume": {
+    "message": "Extra-Lautstärke"
+  },
+  "extraVolumeHint": {
+    "message": "Regler gehen bis 200 %. Über 100 % wird der Balken orange. Manche Websites können nicht über 100 %, vor allem Anrufe und geschützte Musik."
+  },
+  "reasonCapped": {
+    "message": "Diese Website kann nicht über 100 %."
+  },
+  "reasonClick": {
+    "message": "Klicken Sie einmal auf die Seite, um über 100 % zu gehen."
+  },
+  "like": {
+    "message": "Gefällt Ihnen Peridot?"
+  },
+  "kofi": {
+    "message": "Unterstützen Sie mich auf Ko-fi"
   }
 }
