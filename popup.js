@@ -40,6 +40,17 @@
   // Extra volume (settings page): sliders go up to 200% instead of 100%.
   let extra = (await chrome.storage.local.get("extra")).extra === true;
   const maxVol = () => (extra ? 200 : 100);
+  // Sites whose volume is remembered (settings page lists them): host -> volume.
+  let sites = (await chrome.storage.local.get("sites")).sites || {};
+  // Same as siteOf in background.js: the host without "www.", web pages only.
+  const siteOf = (tab) => {
+    try {
+      const u = new URL(tab.url || "");
+      return /^https?:$/.test(u.protocol) ? u.hostname.replace(/^www\./, "") : null;
+    } catch (_) {
+      return null;
+    }
+  };
   // Tabs that can't go past 100% right now, as their page says: id -> "capped" or "click".
   const caps = new Map();
   const volOf = (id) => vols[key(id)] ?? 100;
@@ -170,7 +181,29 @@
     vols[key(id)] = vol;
     chrome.storage.session.set({ [key(id)]: vol });
     chrome.tabs.sendMessage(id, { type: "dial-vol", vol }).catch(() => {});
+    // If the tab's page is on a remembered site, background.js saves the new volume for it (there,
+    // so closing the popup right after a move loses nothing).
+    chrome.runtime.sendMessage({ type: "dial-remember", tabId: id, vol }).catch(() => {});
   }
+
+  const remember = $("curRemember");
+  const rememberBox = remember.querySelector("input");
+  function paintRemember() {
+    const tab = tabs.get(curId);
+    const site = tab && !tab.incognito && !blockedReason(tab) && siteOf(tab);
+    remember.hidden = !site;
+    rememberBox.checked = Boolean(site && Object.hasOwn(sites, site));
+    if (site) remember.title = site;
+    else remember.removeAttribute("title");
+  }
+  rememberBox.addEventListener("change", () => {
+    const tab = tabs.get(curId);
+    const site = tab && siteOf(tab);
+    if (!site) return;
+    if (rememberBox.checked) sites[site] = volOf(curId);
+    else delete sites[site];
+    chrome.storage.local.set({ sites });
+  });
   function setMuted(id, muted) {
     const tab = tabs.get(id);
     if (tab) tab.mutedInfo = { ...(tab.mutedInfo || {}), muted };
@@ -362,6 +395,7 @@
     await Promise.all([curId, ...others.map((t) => t.id)].filter((id) => tabs.has(id)).map((id) => ping(tabs.get(id))));
 
     paintCur();
+    paintRemember();
 
     for (const [id, row] of rows) {
       if (!others.some((t) => t.id === id)) {
@@ -409,6 +443,10 @@
 
   // Extra volume turned on or off on the settings page while the popup is open.
   chrome.storage.local.onChanged.addListener((changes) => {
+    if (changes.sites) {
+      sites = changes.sites.newValue || {};
+      paintRemember();
+    }
     if (!changes.extra) return;
     extra = changes.extra.newValue === true;
     soon();

@@ -19,6 +19,19 @@
     <input type="checkbox" id="extra" class="switch">
   </label>
 
+  <label class="setting">
+    <span class="text">
+      <span class="name" data-i18n="badge">Volume on the toolbar icon</span>
+      <span class="hint" data-i18n="badgeHint">Shows a tab's volume on Peridot's icon when it isn't at 100%.</span>
+    </span>
+    <input type="checkbox" id="badge" class="switch">
+  </label>
+
+  <h2 data-i18n="sitesHeading">Remembered sites</h2>
+  <p class="lead" data-i18n="sitesLead">These sites open at the volume you set. Turn on "Remember for this site" in the popup to add one.</p>
+  <ul id="sites" class="sites"></ul>
+  <p id="sitesEmpty" class="empty" data-i18n="sitesEmpty" hidden>No sites yet.</p>
+
   <p class="support">
     <span data-i18n="like">Like Peridot?</span>
     <a class="kofi" href="https://ko-fi.com/K3B428Z3ZF" target="_blank" rel="noopener"><img src="icons/kofi-cup.svg" alt=""><span data-i18n="kofi">Support me on Ko-fi</span></a>

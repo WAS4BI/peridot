@@ -13,6 +13,7 @@ Peridot gibt jedem Chrome-Tab seinen eigenen Lautstärkeregler. Stellen Sie den 
 
 DER TAB, IN DEM SIE GERADE SIND
 - Ein breiter Regler, von 0 bis 100 %, mit Extra-Lautstärke bis 200 %.
+- Für diese Website merken: Sie öffnet sich jedes Mal mit dieser Lautstärke.
 - Mit einem Klick stummschalten. Stummschaltung aufheben, und die Lautstärke ist wieder da, wo sie war.
 - Mit einem Klick auf 100 % zurücksetzen.
 
@@ -29,11 +30,13 @@ ES STÖRT NICHT
 
 EINSTELLUNGEN (das Zahnrad im Pop-up)
 - Extra-Lautstärke: Regler gehen bis 200 % und werden über 100 % orange. Manche Websites bleiben bei 100 %, vor allem Anrufe und geschützte Musik, und das Pop-up sagt es.
+- Die Lautstärke des Tabs am Symbol in der Symbolleiste, wenn sie nicht bei 100 % liegt, grün oder über 100 % orange. Lässt sich ausschalten.
+- Gemerkte Websites, jede mit einer Schaltfläche zum Entfernen.
 - Ein Ko-fi-Button, falls Sie Peridot unterstützen möchten.
 
 PRIVAT
 - Kein Konto, keine Werbung, kein Tracking, keine Netzwerkanfragen.
-- Außer Ihren Einstellungen wird nichts auf der Festplatte gespeichert, und die Lautstärke eines Tabs wird vergessen, wenn Sie ihn schließen.
+- Außer Ihren Einstellungen und den Websites, die Sie sich merken lassen, wird nichts auf der Festplatte gespeichert, und die Lautstärke eines Tabs wird vergessen, wenn Sie ihn schließen.
 - Funktioniert auch in privaten Fenstern (Inkognito), wenn Sie für Peridot „Im Inkognitomodus zulassen“ aktivieren. Private Tabs erscheinen mit verborgenem Namen, bis Sie auf das Auge klicken.
 - Quellcode: https://github.com/WAS4BI/peridot
 

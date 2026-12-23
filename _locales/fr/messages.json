@@ -106,5 +106,29 @@
   },
   "kofi": {
     "message": "Soutenez-moi sur Ko-fi"
+  },
+  "rememberSite": {
+    "message": "Mémoriser pour ce site"
+  },
+  "badge": {
+    "message": "Volume sur l’icône de la barre d’outils"
+  },
+  "badgeHint": {
+    "message": "Affiche le volume d’un onglet sur l’icône de Peridot quand il n’est pas à 100 %."
+  },
+  "sitesHeading": {
+    "message": "Sites mémorisés"
+  },
+  "sitesLead": {
+    "message": "Ces sites s’ouvrent au volume que vous avez choisi. Activez « Mémoriser pour ce site » dans la fenêtre de Peridot pour en ajouter un."
+  },
+  "sitesEmpty": {
+    "message": "Aucun site pour l’instant."
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "removeSite": {
+    "message": "Retirer $1"
   }
 }

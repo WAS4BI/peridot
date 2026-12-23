@@ -44,6 +44,11 @@
     </button>
   </div>
   <p id="curReason" class="reason" hidden></p>
+  <!-- Only on web pages Peridot can change, never on private tabs (a site name would be saved to disk). -->
+  <label id="curRemember" class="remember" hidden>
+    <input type="checkbox" class="switch">
+    <span data-i18n="rememberSite">Remember for this site</span>
+  </label>
   <!-- Only shown while another tab plays sound. -->
   <div id="others" hidden>
     <div class="sep"></div>

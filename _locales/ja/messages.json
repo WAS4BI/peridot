@@ -106,5 +106,29 @@
   },
   "kofi": {
     "message": "Ko-fi で応援する"
+  },
+  "rememberSite": {
+    "message": "このサイトで記憶"
+  },
+  "badge": {
+    "message": "ツールバーのアイコンに音量を表示"
+  },
+  "badgeHint": {
+    "message": "タブの音量が 100% 以外のとき、Peridot のアイコンに表示します。"
+  },
+  "sitesHeading": {
+    "message": "記憶したサイト"
+  },
+  "sitesLead": {
+    "message": "これらのサイトは設定した音量で開きます。追加するには、ポップアップで「このサイトで記憶」をオンにしてください。"
+  },
+  "sitesEmpty": {
+    "message": "まだサイトはありません。"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "removeSite": {
+    "message": "$1 を削除"
   }
 }

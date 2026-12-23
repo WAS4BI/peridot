@@ -128,6 +128,7 @@ window.peridotHost = {
       extension: { isAllowedFileSchemeAccess: async () => false },
       runtime: {
         openOptionsPage: async () => {},
+        sendMessage: async () => {},
         getURL: (p) => {
           const u = new URL(p, "https://x").searchParams.get("pageUrl");
           const t = Object.values(tabs).find((t) => t.url === u);

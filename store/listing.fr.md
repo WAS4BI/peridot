@@ -13,6 +13,7 @@ Peridot donne à chaque onglet Chrome son propre réglage du volume. Baissez le 
 
 L’ONGLET OÙ VOUS ÊTES
 - Une grande barre, de 0 à 100 %, ou jusqu’à 200 % avec le volume supplémentaire.
+- Mémoriser pour ce site : il s’ouvre à ce volume à chaque fois.
 - Coupez le son en un clic. Réactivez-le et le volume revient là où il était.
 - Rétablissez 100 % en un clic.
 
@@ -29,11 +30,13 @@ IL SE FAIT OUBLIER
 
 PARAMÈTRES (la roue dentée de la fenêtre)
 - Volume supplémentaire : les barres vont jusqu’à 200 % et deviennent orange au-delà de 100 %. Certains sites restent à 100 %, surtout les appels et la musique protégée, et la fenêtre l’indique.
+- Le volume de l’onglet sur l’icône de la barre d’outils quand il n’est pas à 100 %, en vert, ou en orange au-delà de 100 %. Désactivable.
+- Les sites mémorisés, chacun avec un bouton Retirer.
 - Un bouton Ko-fi, si vous souhaitez soutenir Peridot.
 
 CONFIDENTIALITÉ
 - Pas de compte, pas de publicité, pas de suivi, aucune requête réseau.
-- Rien n’est enregistré sur le disque à part vos paramètres, et le volume d’un onglet est oublié quand vous le fermez.
+- Rien n’est enregistré sur le disque à part vos paramètres et les sites que vous choisissez de mémoriser, et le volume d’un onglet est oublié quand vous le fermez.
 - Fonctionne aussi dans les fenêtres privées (navigation privée) une fois « Autoriser en mode navigation privée » activé pour Peridot. Les onglets privés s’affichent avec leur nom masqué jusqu’à ce que vous cliquiez sur l’œil.
 - Code source : https://github.com/WAS4BI/peridot
 

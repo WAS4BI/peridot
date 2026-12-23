@@ -106,5 +106,29 @@
   },
   "kofi": {
     "message": "在 Ko-fi 上支持我"
+  },
+  "rememberSite": {
+    "message": "为此网站记住"
+  },
+  "badge": {
+    "message": "在工具栏图标上显示音量"
+  },
+  "badgeHint": {
+    "message": "当标签页的音量不是 100% 时，在 Peridot 图标上显示音量。"
+  },
+  "sitesHeading": {
+    "message": "已记住的网站"
+  },
+  "sitesLead": {
+    "message": "这些网站会以你设置的音量打开。在弹出窗口中开启“为此网站记住”即可添加。"
+  },
+  "sitesEmpty": {
+    "message": "还没有网站。"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "removeSite": {
+    "message": "移除 $1"
   }
 }

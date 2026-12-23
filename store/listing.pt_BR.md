@@ -13,6 +13,7 @@ O Peridot dá a cada guia (aba) do Chrome seu próprio controle de volume. Abaix
 
 A GUIA EM QUE VOCÊ ESTÁ
 - Uma barra larga, de 0 a 100%, ou até 200% com o Volume extra.
+- Lembrar neste site: ele abre neste volume toda vez.
 - Desative o som com um clique. Ative de novo e ele volta para onde estava.
 - Redefina para 100% com um clique.
 
@@ -29,11 +30,13 @@ NÃO ATRAPALHA
 
 CONFIGURAÇÕES (a engrenagem no pop-up)
 - Volume extra: as barras vão até 200% e ficam laranja acima de 100%. Alguns sites ficam em 100%, principalmente chamadas e música protegida, e o pop-up avisa.
+- O volume da guia no ícone da barra de ferramentas quando não está em 100%, em verde, ou em laranja acima de 100%. Pode ser desativado.
+- Os sites lembrados, cada um com um botão Remover.
 - Um botão do Ko-fi, se quiser apoiar o Peridot.
 
 PRIVADO
 - Sem conta, sem anúncios, sem rastreamento, sem solicitações de rede.
-- Nada é salvo no disco além das suas configurações, e o volume de uma guia é esquecido quando você a fecha.
+- Nada é salvo no disco além das suas configurações e dos sites que você escolher lembrar, e o volume de uma guia é esquecido quando você a fecha.
 - Também funciona em janelas anônimas, depois que você ativa "Permitir no modo anônimo" para o Peridot. As guias anônimas aparecem com o nome oculto até você clicar no olho.
 - Código-fonte: https://github.com/WAS4BI/peridot
 

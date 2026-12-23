@@ -15,6 +15,7 @@ Peridot gives every Chrome tab its own volume control. Turn down the loud one, m
 
 THE TAB YOU'RE ON
 - One wide bar, from 0 to 100%, or up to 200% with Extra volume.
+- Remember for this site: it opens at this volume every time.
 - Mute in one click. Unmute and it comes back where it was.
 - Reset to 100% in one click.
 
@@ -31,11 +32,13 @@ IT STAYS OUT OF THE WAY
 
 SETTINGS (the gear in the popup)
 - Extra volume: bars go up to 200% and turn orange past 100%. Some sites stay at 100%, mostly calls and protected music, and the popup says so.
+- The tab's volume on the toolbar icon when it isn't 100%, green, or orange past 100%. Can be turned off.
+- Remembered sites, each with a Remove button.
 - A Ko-fi button, if you'd like to support Peridot.
 
 PRIVATE
 - No account, no ads, no tracking, no network requests.
-- Nothing is saved to disk except your settings, and a tab's volume is forgotten when you close it.
+- Nothing is saved to disk except your settings and the sites you choose to remember, and a tab's volume is forgotten when you close it.
 - Works in private (incognito) windows too, once you turn on "Allow in Incognito" for Peridot. Private tabs show with their name hidden until you click the eye.
 - Source code: https://github.com/WAS4BI/peridot
 
@@ -62,7 +65,7 @@ Also available for Firefox: https://addons.mozilla.org/firefox/addon/peridot-vol
 
 ## Package
 
-dist/peridot-0.2.5.zip, made by `cd tests && node pack.mjs` (only the extension files).
+dist/peridot-0.2.6.zip, made by `cd tests && node pack.mjs` (only the extension files).
 
 ## Single purpose (for the review form)
 

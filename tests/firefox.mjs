@@ -434,6 +434,47 @@ console.log("[extra volume]");
   await inPopup(`chrome.storage.local.set({ extra: false })`);
 }
 
+// ---- remember for this site, volume on the toolbar icon ----
+console.log("[remember for this site, badge]");
+{
+  const u1 = `${A}/case.html?kind=audio&autostart=1&nometer=1&title=Site%20one`;
+  const h1 = await open(u1);
+  const t1 = await tabOf(u1);
+  await popup(t1.id);
+  await slide(40);
+  await inPopup(`document.querySelector("#curRemember input").click()`);
+  await sleep(500);
+  const saved = await inPopup(`return chrome.storage.local.get("sites").then((r) => r.sites)`);
+  check(saved && saved["127.0.0.1"] === 40, `remembered at 40%: ${JSON.stringify(saved)}`);
+  const badge = await inPopup(`return chrome.action.getBadgeText({ tabId: arguments[0] })`, t1.id);
+  check(badge === "40%", `the toolbar icon shows ${badge}`);
+  const u2 = `${A}/case.html?kind=audio&autostart=1&nometer=1&title=Site%20two`;
+  const h2 = await open(u2);
+  await sleep(1500);
+  const got = await probe(h2);
+  const want = 0.8 * 0.4 ** 2.5;
+  check(got && near(got[0].vol, want), `a new tab on the site opens at 40%: element volume ${got && got[0].vol.toFixed(4)} (want ${want.toFixed(4)})`);
+  const t2 = await tabOf(u2);
+  await driver.switchTo().window(h2);
+  await driver.navigate().refresh();
+  await sleep(1500);
+  await popup(t1.id);
+  const after = await inPopup(`return chrome.action.getBadgeText({ tabId: arguments[0] })`, t2.id);
+  check(after === "40%", `the badge is back after Firefox loads the page again (${after})`);
+  await inPopup(`return chrome.storage.local.set({ badge: false })`);
+  await sleep(500);
+  const off = await inPopup(`return chrome.action.getBadgeText({ tabId: arguments[0] })`, t1.id);
+  check(off === "", `hidden from the settings switch (${JSON.stringify(off)})`);
+  await inPopup(`return chrome.storage.local.set({ badge: true, sites: {} })`);
+  for (const h of [h1, h2]) {
+    await driver.switchTo().window(h);
+    await driver.close();
+  }
+  handles.delete(u1);
+  handles.delete(u2);
+  await driver.switchTo().window(popupHandle);
+}
+
 console.log("[popup layout]");
 await popup(blankTab.id);
 await driver.manage().window().setRect({ width: 600, height: 900 });

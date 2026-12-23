@@ -7,7 +7,9 @@ is stored or sent.
 
 **storage**
 Keeps the volume the user set for each open tab in chrome.storage.session (memory only), so a
-tab keeps its volume across reloads. Entries are removed when the tab closes.
+tab keeps its volume across reloads. Entries are removed when the tab closes. chrome.storage.local
+keeps the user's settings and the sites they chose to remember (site name and volume), on their
+computer only, until they remove them on the settings page.
 
 **favicon**
 Shows each site's icon next to its tab in the popup. The icons are read from Chrome's own cache,

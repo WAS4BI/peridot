@@ -106,5 +106,29 @@
   },
   "kofi": {
     "message": "Unterstützen Sie mich auf Ko-fi"
+  },
+  "rememberSite": {
+    "message": "Für diese Website merken"
+  },
+  "badge": {
+    "message": "Lautstärke am Symbol in der Symbolleiste"
+  },
+  "badgeHint": {
+    "message": "Zeigt die Lautstärke eines Tabs auf dem Peridot-Symbol, wenn sie nicht bei 100 % liegt."
+  },
+  "sitesHeading": {
+    "message": "Gemerkte Websites"
+  },
+  "sitesLead": {
+    "message": "Diese Websites öffnen sich mit der von Ihnen eingestellten Lautstärke. Schalten Sie im Pop-up „Für diese Website merken“ ein, um eine hinzuzufügen."
+  },
+  "sitesEmpty": {
+    "message": "Noch keine Websites."
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "removeSite": {
+    "message": "$1 entfernen"
   }
 }

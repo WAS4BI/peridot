@@ -13,6 +13,7 @@ Peridot da a cada pestaña de Chrome su propio control de volumen. Baja el volum
 
 LA PESTAÑA EN LA QUE ESTÁS
 - Una barra ancha, de 0 a 100 %, o hasta 200 % con Volumen extra.
+- Recordar en este sitio: se abre con este volumen cada vez.
 - Silénciala con un clic. Vuelve a activar el sonido y regresa a donde estaba.
 - Restablécela al 100 % con un clic.
 
@@ -29,11 +30,13 @@ NO ESTORBA
 
 AJUSTES (el engranaje del menú)
 - Volumen extra: las barras llegan hasta 200 % y se vuelven naranjas por encima de 100 %. Algunos sitios se quedan en 100 %, sobre todo llamadas y música protegida, y el menú lo indica.
+- El volumen de la pestaña en el icono de la barra cuando no está al 100 %, en verde, o en naranja por encima de 100 %. Se puede desactivar.
+- Los sitios recordados, cada uno con un botón Quitar.
 - Un botón de Ko-fi, por si quieres apoyar Peridot.
 
 PRIVADO
 - Sin cuenta, sin anuncios, sin seguimiento, sin solicitudes de red.
-- No se guarda nada en el disco salvo tus ajustes, y el volumen de una pestaña se olvida al cerrarla.
+- No se guarda nada en el disco salvo tus ajustes y los sitios que decidas recordar, y el volumen de una pestaña se olvida al cerrarla.
 - También funciona en ventanas privadas (incógnito) si activas "Permitir en modo incógnito" para Peridot. Las pestañas privadas aparecen con el nombre oculto hasta que haces clic en el ojo.
 - Código fuente: https://github.com/WAS4BI/peridot
 

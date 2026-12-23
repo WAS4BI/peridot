@@ -37,6 +37,13 @@ past 100% a bar turns orange. A site that can't go louder than 100% says so unde
 at 100%: calls (Meet and other WebRTC), protected (DRM) music and video, and audio files loaded
 from another site without CORS. Turning extra volume off puts tabs above 100% back to 100%.
 
+**Remember for this site** (under the current tab's bar) keeps that site's volume: every page of
+the site opens at it, in any tab, and moving the bar updates it. Not offered in private tabs. The
+settings page lists remembered sites with a Remove button.
+
+A tab that isn't at 100% shows its volume on Peridot's toolbar icon (green, orange past 100%).
+The settings page can turn that off.
+
 A tab keeps its volume when you reload it or go to another page in it. Volumes are forgotten
 when the tab closes or Chrome restarts.
 
@@ -66,7 +73,7 @@ URLs" in Peridot's details page.
 
 - `tabs`: list the other tabs that are playing sound, with their titles and icons.
 - `storage`: remember each tab's volume while the tab is open (session storage, never on disk),
-  and whether extra volume is on (the only setting kept on disk).
+  and, on disk, the settings and the sites you chose to remember (site name and volume).
 - `favicon`: show each tab's site icon, read from Chrome's own cache so the popup doesn't contact
   any site.
 - Content script on all sites: needed to change the volume of any page you visit.
@@ -98,6 +105,7 @@ node shots.mjs            # the checks, plus popup screenshots in test-shots/ (i
 node reinject.mjs         # tabs open before install, reload or turning Peridot on work without a reload
 node i18n.mjs             # every locale: keys, Web Store lengths, popup per language (test-shots/i18n-<code>.png)
 node pack.mjs             # dist/peridot-<version>.zip for the Web Store, dist/peridot-<version>-firefox.zip for AMO
+node site.mjs             # remember for this site, the volume on the toolbar icon, the settings list
 node boost.mjs            # extra volume: real output past 100% per kind of source, and the ones kept at 100%
 node extra-shots.mjs      # popup past 100% and the settings page in en, es, ja (test-shots/extra-*.png)
 node firefox.mjs          # the Firefox build (after pack.mjs) in a headless, silent Firefox with a throwaway profile

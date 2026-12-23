@@ -142,5 +142,37 @@
   "kofi": {
     "message": "Support me on Ko-fi",
     "description": "Label of the Ko-fi tip button on the settings page."
+  },
+  "rememberSite": {
+    "message": "Remember for this site",
+    "description": "Switch under the current tab's bar in the popup: keep this volume for the tab's site, and use it whenever a page of that site opens."
+  },
+  "badge": {
+    "message": "Volume on the toolbar icon",
+    "description": "Name of the setting that shows a tab's volume on the toolbar icon."
+  },
+  "badgeHint": {
+    "message": "Shows a tab's volume on Peridot's icon when it isn't at 100%.",
+    "description": "Explanation under the toolbar icon setting."
+  },
+  "sitesHeading": {
+    "message": "Remembered sites",
+    "description": "Heading of the list of remembered sites on the settings page."
+  },
+  "sitesLead": {
+    "message": "These sites open at the volume you set. Turn on \"Remember for this site\" in the popup to add one.",
+    "description": "Line under the remembered sites heading. Use the popup switch's exact label (rememberSite) in quotes."
+  },
+  "sitesEmpty": {
+    "message": "No sites yet.",
+    "description": "Shown instead of the list when no site is remembered."
+  },
+  "remove": {
+    "message": "Remove",
+    "description": "Button that removes a remembered site."
+  },
+  "removeSite": {
+    "message": "Remove $1",
+    "description": "Screen-reader label of that button. $1 = site, e.g. youtube.com."
   }
 }
